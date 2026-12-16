@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philosophy Exam Prep 2026 + Old Bases (410 Questions)</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #182030;
+    --muted: #5c6880;
+    --border: #dde3ef;
+    --primary: #3b5bfd;
+    --primary-hover: #2945d8;
+    --primary-soft: #eef2ff;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --shadow: 0 10px 30px rgba(24, 32, 48, 0.07);
+    --radius: 16px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1420;
+    --card: #182032;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #2a364f;
+    --primary: #6382ff;
+    --primary-hover: #7c96ff;
+    --primary-soft: rgba(99, 130, 255, 0.14);
+    --success: #22c55e;
+    --success-soft: rgba(34, 197, 94, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+
+  .btn-icon {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    font-size: 0.88rem;
+  }
+  .btn-icon:hover { border-color: var(--primary); }
+
+  /* Top Database Tabs */
+  .db-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 640px) {
+    .db-tabs { grid-template-columns: 1fr; }
+  }
+  .db-tab {
+    padding: 12px 14px;
+    background: var(--card);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .db-tab:hover {
+    border-color: var(--primary);
+  }
+  .db-tab.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 18px rgba(59, 91, 253, 0.25);
+  }
+  .db-tab .tab-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+  }
+  .db-tab .tab-sub {
+    font-size: 0.76rem;
+    opacity: 0.82;
+    font-weight: 500;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  .info-banner {
+    padding: 11px 14px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    font-size: 0.84rem;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-lbl {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .mode-btn {
+    text-align: left;
+    padding: 16px;
+    background: var(--primary-soft);
+    color: var(--text);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+  }
+  .mode-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .mode-btn.warn { background: var(--warn-soft); }
+  .mode-btn.warn:hover { border-color: var(--warn); }
+  .mode-btn .m-title { font-size: 1rem; font-weight: 700; display: block; margin-bottom: 4px; }
+  .mode-btn .m-desc { font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+
+  .settings-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+  }
+  .settings-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .topics-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .topic-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+  }
+
+  .topic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: left;
+    color: var(--text);
+  }
+  .topic-item:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .topic-name { font-weight: 700; font-size: 0.92rem; display: block; }
+  .topic-sub { font-size: 0.78rem; color: var(--muted); display: block; }
+  .topic-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  /* Quiz Screen */
+  .quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .topic-pill {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .q-number {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.45;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 0.96rem;
+    font-weight: 500;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: var(--text);
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--text);
+  }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .note-box {
+    margin-top: 16px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    font-size: 0.88rem;
+    display: none;
+  }
+
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 11px 20px;
+    font-size: 0.95rem;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  .btn-secondary:hover { border-color: var(--primary); }
+
+  /* Key Sheet Screen */
+  .search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .key-card {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: var(--bg);
+  }
+  .key-q {
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.98rem;
+  }
+  .key-opt {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    margin-bottom: 3px;
+  }
+  .key-opt.is-red {
+    color: var(--danger);
+    background: var(--danger-soft);
+    font-weight: 700;
+  }
+
+  /* Results */
+  .result-header {
+    text-align: center;
+    padding: 10px 0 20px;
+  }
+  .score-circle {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+  .review-item {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: var(--bg);
+  }
+  .review-item.bad { border-left: 4px solid var(--danger); }
+  .review-item.ok { border-left: 4px solid var(--success); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>Philosophy Exam Prep</h1>
+      <p>Новая база 2026 (210 вопр.) + Старые базы (200 вопр.)</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="themeBtn" title="Сменить тему">🌓 Тема</button>
+      <button class="btn-icon hidden" id="homeBtn">← В меню</button>
+    </div>
+  </header>
+
+  <!-- DATABASE TABS -->
+  <div class="db-tabs" id="dbTabs">
+    <button class="db-tab active" id="tab-2026" onclick="switchTab('2026')">
+      <span class="tab-title">📘 Новая база 2026</span>
+      <span class="tab-sub">14 тем • 210 вопросов (Excel Key)</span>
+    </button>
+    <button class="db-tab" id="tab-old" onclick="switchTab('old')">
+      <span class="tab-title">📙 Старая база (Тест)</span>
+      <span class="tab-sub">Теория философии • 200 вопросов</span>
+    </button>
+    <button class="db-tab" id="tab-keys" onclick="switchTab('keys')">
+      <span class="tab-title">📕 Старая база с ответами (!)</span>
+      <span class="tab-sub">Ключи и поиск по 200 вопросам</span>
+    </button>
+  </div>
+
+  <!-- HOME SCREEN (FOR TAB 2026 & TAB OLD) -->
+  <div id="homeScreen">
+    <div class="card">
+      <div class="info-banner hidden" id="oldBaseBanner">
+        ℹ️ <b>Старая база (Теория философии):</b> оба загруженных <code>.doc</code>-файла содержат одни и те же <b>200 вопросов</b> (первый — чистый, второй с <code>!</code> — с выделенными ответами). Вопросы разбиты на 10 тематических блоков по 20 штук.
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-box">
+          <div class="stat-val" id="statTotal">210</div>
+          <div class="stat-lbl">Всего вопросов</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statMastered">0</div>
+          <div class="stat-lbl">Изучено верно</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statMistakes">0</div>
+          <div class="stat-lbl">Ошибок в запасе</div>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-btn" onclick="startQuiz('exam30')">
+          <span class="m-title">🎯 Экзамен (30 случайных)</span>
+          <span class="m-desc" id="exam30Desc">Имитация реального теста из всех 14 тем</span>
+        </button>
+        <button class="mode-btn" onclick="startQuiz('all')">
+          <span class="m-title" id="allModeTitle">📚 Все 210 вопросов</span>
+          <span class="m-desc" id="allModeDesc">Полный марафон по всей выбранной базе</span>
+        </button>
+        <button class="mode-btn warn" id="mistakesModeBtn" onclick="startQuiz('mistakes')">
+          <span class="m-title">🔁 Работа над ошибками (<span id="mistakeCountBtn">0</span>)</span>
+          <span class="m-desc">Повторить только те вопросы, где были ошибки</span>
+        </button>
+      </div>
+
+      <div class="settings-row">
+        <label><input type="checkbox" id="instantCheck" checked> Сразу показывать правильный ответ</label>
+        <label><input type="checkbox" id="shuffleOpts" checked> Перемешивать варианты ответа</label>
+        <label><input type="checkbox" id="shuffleQs"> Перемешивать порядок вопросов</label>
+      </div>
+
+      <div class="topics-title" id="topicsHeaderTitle">Выберите тему (по 15 вопросов):</div>
+      <div class="topic-list" id="topicList"></div>
+
+      <div style="margin-top:18px; text-align:right;">
+        <button class="btn-secondary" style="font-size:0.8rem;" onclick="resetProgress()">Сбросить статистику этой базы</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY SHEET SCREEN (TAB KEYS) -->
+  <div id="keysScreen" class="hidden">
+    <div class="card">
+      <div class="info-banner">
+        📕 <b>База с ключами (<code>Тесты_Теория_философии__без_ответов!.doc</code>):</b> правильные ответы выделены красным цветом, как в оригинальном файле.
+      </div>
+      <div class="search-bar">
+        <input type="text" id="keySearchInput" class="search-input" placeholder="Поиск по вопросу или ответу (например: Kant, Spinoza, 145)..." oninput="renderKeys()">
+        <button class="btn-secondary" id="toggleHideAnswersBtn" onclick="toggleKeyVisibility()">🙈 Скрыть ответы</button>
+        <button class="btn-primary" onclick="switchTab('old'); startQuiz('all');">▶ Пройти как тест</button>
+      </div>
+      <div id="keyCountLabel" style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Показано: 200 из 200 вопросов</div>
+      <div id="keysListContainer"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="quiz-top">
+        <span class="topic-pill" id="quizTopicLabel">Topic</span>
+        <span style="font-size:0.88rem; font-weight:700;" id="quizScoreLabel">Верно: 0</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="q-number" id="qNumber">Вопрос 1 из 15</div>
+      <div class="q-text" id="qText">Question text</div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="note-box" id="noteBox"></div>
+
+      <div class="quiz-footer">
+        <button class="btn-secondary" id="hintBtn" onclick="revealHint()">💡 Подсказка</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()">← Назад</button>
+          <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Далее →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card">
+      <div class="result-header">
+        <div class="score-circle" id="finalScore">0 / 0</div>
+        <p id="finalPercent" style="font-weight:700; margin-top:4px;">0%</p>
+        <p id="finalMsg" style="color:var(--muted); margin-top:6px;"></p>
+        <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="restartLast()">Пройти заново</button>
+          <button class="btn-secondary" onclick="goHome()">Выбрать другую тему</button>
+        </div>
+      </div>
+      <h3 style="margin: 14px 0 10px; font-size:1rem;">Разбор ответов:</h3>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA_2026 = [{"id": 1, "title": "1. What is Philosophy?", "ru": "Что такое философия?", "questions": [{"q": "According to the presentation, what is a worldview?", "options": ["A system of legal rules", "A set of inherited biological traits", "A collection of scientific experiments", "A system of generalized views about the world and a person's place in it"], "correct": 3, "note": "Excel Key: A system of generalized views about the world and a person's place in it (Based on prior lecture answer key; confirm against slides.)"}, {"q": "When does philosophy emerge, according to the lecture?", "options": ["When society reaches a certain level of cultural development", "When written laws first disappear", "Only after modern science develops", "Before any social organization exists"], "correct": 0, "note": "Excel Key: When society reaches a certain level of cultural development (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which theory holds that philosophy grew through the internal development of myth, changing the form but not the content?", "options": ["Mythogenic theory", "Gnoseogenic theory", "Theological theory", "Empiricist theory"], "correct": 0, "note": "Excel Key: Mythogenic theory (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which thinker is associated with the gnoseogenic theory?", "options": ["Losev", "Cornford", "Bogdanov", "Hegel"], "correct": 2, "note": "Excel Key: Bogdanov (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which is a feature of mythological thinking?", "options": ["Explanations rely only on experiments", "Individual authors reject tradition", "Abstract concepts replace all images", "Man is folded into the world, not set apart from it"], "correct": 3, "note": "Excel Key: Man is folded into the world, not set apart from it (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which characteristic belongs to logos rather than mythos?", "options": ["Divine will as arbitrary explanation", "Anonymous traditional narratives", "Logical thinking grounded in observation and reason", "Fantastic imagery as the main source"], "correct": 2, "note": "Excel Key: Logical thinking grounded in observation and reason (Based on prior lecture answer key; confirm against slides.)"}, {"q": "A story explaining how a particular custom came into existence is which type of myth?", "options": ["Moral myth", "Cosmogonic myth", "Etiological myth", "Eschatological myth"], "correct": 2, "note": "Excel Key: Etiological myth (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Where and when did the first rational thinkers appear, according to the presentation?", "options": ["Miletus, 6th century BC", "Alexandria, 3rd century AD", "Rome, 1st century AD", "Athens, 4th century AD"], "correct": 0, "note": "Excel Key: Miletus, 6th century BC (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which is a specific feature of the philosophical worldview?", "options": ["Unquestioned faith alone", "Logical and rational cognition", "Reliance on anonymous myths", "Rejection of systematic knowledge"], "correct": 1, "note": "Excel Key: Logical and rational cognition (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which function of philosophy shapes the value system that guides a culture?", "options": ["Critical function", "Predictive function", "Axiological function", "Methodological function"], "correct": 2, "note": "Excel Key: Axiological function (Based on prior lecture answer key; confirm against slides.)"}, {"q": "A myth concerned with the end of the world or of humankind is called:", "options": ["Moral myth", "Eschatological myth", "Etiological myth", "Cosmogonic myth"], "correct": 1, "note": "Excel Key: Eschatological myth (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Where did the Presocratic philosophers look for explanations?", "options": ["In inherited rituals alone", "In divine decrees alone", "In nature rather than the gods' will", "In legal institutions"], "correct": 2, "note": "Excel Key: In nature rather than the gods' will (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the subject of philosophy?", "options": ["The most general laws and patterns of development of society, thinking and the universe", "The history of a single society", "The anatomy of the human body", "The laws of chemical reactions"], "correct": 0, "note": "Excel Key: The most general laws and patterns of development of society, thinking and the universe (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which function of philosophy traces the likely course of social and historical processes?", "options": ["Critical function", "Worldview function", "Axiological function", "Predictive function"], "correct": 3, "note": "Excel Key: Predictive function (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, studying philosophy:", "options": ["Replaces all other disciplines", "Restricts knowledge to natural science", "Eliminates the need for critical thought", "Promotes personal growth, culture and creativity"], "correct": 3, "note": "Excel Key: Promotes personal growth, culture and creativity (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 2, "title": "2. Specifics of Philosophy", "ru": "Специфика философии", "questions": [{"q": "What is the object of a science, according to the lecture?", "options": ["The specific phenomenon of reality that a science investigates", "The instruments a scientist uses", "The final result of an experiment", "The personal beliefs of a researcher"], "correct": 0, "note": "Excel Key: The specific phenomenon of reality that a science investigates (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which branch of philosophy studies being in the most general sense?", "options": ["Ontology", "Axiology", "Ethics", "Aesthetics"], "correct": 0, "note": "Excel Key: Ontology (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Axiology is the branch of philosophy concerned with:", "options": ["Forms of physical motion", "Structure of matter", "Rules of formal inference", "Values in human existence"], "correct": 3, "note": "Excel Key: Values in human existence (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the first formulation of the Basic Question of Philosophy?", "options": ["What is the origin of language?", "What makes an artwork beautiful?", "What is primary: matter or consciousness?", "What is the best form of government?"], "correct": 2, "note": "Excel Key: What is primary: matter or consciousness? (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to subjective idealism:", "options": ["Matter alone produces all reality", "Reality depends on the perceiving subject", "Matter is independent of all consciousness", "Being consists of two independent substances"], "correct": 1, "note": "Excel Key: Reality depends on the perceiving subject (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which position holds that the world is unknowable in principle?", "options": ["Gnosticism", "Rationalism", "Agnosticism", "Empiricism"], "correct": 2, "note": "Excel Key: Agnosticism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The view of the ancient Greek atomists, with countless atoms moving and colliding, is given as an example of which approach?", "options": ["Pluralism", "Monism", "Dualism", "Theism"], "correct": 0, "note": "Excel Key: Pluralism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who is named as the founder of dialectics?", "options": ["Heraclitus", "Parmenides", "Epicurus", "Socrates"], "correct": 0, "note": "Excel Key: Heraclitus (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which view holds that true being does not change?", "options": ["Metaphysics", "Dialectics", "Pragmatism", "Empiricism"], "correct": 0, "note": "Excel Key: Metaphysics (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the presentation, German classical philosophy belongs to which era?", "options": ["Middle Ages", "Modern Age", "Ancient World", "Renaissance"], "correct": 1, "note": "Excel Key: Modern Age (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which branch of philosophy studies morality and human behavior?", "options": ["Aesthetics", "Ethics", "Ontology", "Gnoseology"], "correct": 1, "note": "Excel Key: Ethics (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, what did Thales and Anaximander seek?", "options": ["The principles of modern economics", "The organization of medieval churches", "The origin of aesthetic taste", "The structural principles of the world itself"], "correct": 3, "note": "Excel Key: The structural principles of the world itself (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which pair is given as French materialists?", "options": ["Kant and Hegel", "La Mettrie and Holbach", "Plato and Aristotle", "Augustine and Aquinas"], "correct": 1, "note": "Excel Key: La Mettrie and Holbach (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In which work did Engels detail the relation of being to thinking?", "options": ["Ludwig Feuerbach and the End of Classical German Philosophy", "The Republic", "The Social Contract", "Critique of Pure Reason"], "correct": 0, "note": "Excel Key: Ludwig Feuerbach and the End of Classical German Philosophy (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which approach holds that one single beginning underlies the world?", "options": ["Monism", "Dualism", "Pluralism", "Skepticism"], "correct": 0, "note": "Excel Key: Monism (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 3, "title": "3. Being", "ru": "Онтология: учение о бытии", "questions": [{"q": "Ontology is best described as the doctrine of:", "options": ["Moral obligations", "Being as such", "Artistic beauty", "Scientific methods"], "correct": 1, "note": "Excel Key: Being as such (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, who introduced the category of \"being\"?", "options": ["Parmenides", "Kant", "Socrates", "Descartes"], "correct": 0, "note": "Excel Key: Parmenides (Based on prior lecture answer key; confirm against slides.)"}, {"q": "To which category is Being opposed?", "options": ["Motion", "Substance", "Matter", "Nothing / Non-Being"], "correct": 3, "note": "Excel Key: Nothing / Non-Being (Based on prior lecture answer key; confirm against slides.)"}, {"q": "An independent entity that needs nothing but itself to exist is called:", "options": ["Accident", "Predicate", "Substance", "Appearance"], "correct": 2, "note": "Excel Key: Substance (Based on prior lecture answer key; confirm against slides.)"}, {"q": "For Plato, true being belongs to:", "options": ["Physical atoms alone", "The changing sensory world", "The eternal World of Ideas", "Individual opinions"], "correct": 2, "note": "Excel Key: The eternal World of Ideas (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which thinker held that reality is built from monads?", "options": ["Descartes", "Leibniz", "Spinoza", "Hegel"], "correct": 1, "note": "Excel Key: Leibniz (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of these is NOT one of the four forms of being named in the lecture?", "options": ["Mathematical being as a separate fifth form", "Social being", "Spiritual being", "Natural being"], "correct": 0, "note": "Excel Key: Mathematical being as a separate fifth form (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which approach holds that the very concept of \"matter\" is false because it cannot be proven by experimental science?", "options": ["Dialectical materialism", "Positivist approach", "Realist approach", "Materialist approach"], "correct": 1, "note": "Excel Key: Positivist approach (Based on prior lecture answer key; confirm against slides.)"}, {"q": "How does V. I. Lenin define matter?", "options": ["An idea existing solely in the mind", "A collection of subjective sensations only", "A substance defined only by its mass", "Objective reality given in sensations and existing independently of them"], "correct": 3, "note": "Excel Key: Objective reality given in sensations and existing independently of them (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Metabolism, reproduction and heredity belong to which form of motion?", "options": ["Mechanical motion", "Social motion", "Chemical motion", "Biological motion"], "correct": 3, "note": "Excel Key: Biological motion (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which set of features describes development?", "options": ["Movement in space alone", "Repetition without any change", "Directional, patterned and irreversible qualitative and quantitative change", "Random change without direction"], "correct": 2, "note": "Excel Key: Directional, patterned and irreversible qualitative and quantitative change (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which law of dialectics describes the mechanism of development?", "options": ["Transition from quantity into quality", "Negation of negation", "Identity", "Unity and struggle of opposites"], "correct": 0, "note": "Excel Key: Transition from quantity into quality (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which is a property of time?", "options": ["Spatial extension", "Isotropy", "Irreversibility", "Three-dimensionality"], "correct": 2, "note": "Excel Key: Irreversibility (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who represents the relational concept of space and time?", "options": ["Newton", "Leibniz", "Epicurus", "Descartes"], "correct": 1, "note": "Excel Key: Leibniz (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the highest level of reflection?", "options": ["Sensitivity", "Consciousness", "Mechanical reflection", "Irritation"], "correct": 1, "note": "Excel Key: Consciousness (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 4, "title": "4. Mind", "ru": "Сознание и язык", "questions": [{"q": "Compared with \"consciousness\", the concept of \"soul\" (\"psyche\") is:", "options": ["Limited to sensory reactions", "Narrower than consciousness", "Broader than consciousness", "Identical to language"], "correct": 2, "note": "Excel Key: Broader than consciousness (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In A. G. Spirkin's model, which element is the core of consciousness?", "options": ["Motivational-volitional element", "Value-semantic element", "Rational element: intellect and cognition", "Sensory-emotional element"], "correct": 2, "note": "Excel Key: Rational element: intellect and cognition (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The intentionality of consciousness means that it:", "options": ["Is independent of any object", "Is always directed toward an object", "Has physical mass", "Cannot create ideas"], "correct": 1, "note": "Excel Key: Is always directed toward an object (Based on prior lecture answer key; confirm against slides.)"}, {"q": "How did Aristotle understand the soul?", "options": ["A separate eternal world of ideas", "The form of a living body", "A purely mechanical movement", "An independent material atom"], "correct": 1, "note": "Excel Key: The form of a living body (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who described the soul as a spark of cosmic fire?", "options": ["Descartes", "Hegel", "Aristotle", "Heraclitus"], "correct": 3, "note": "Excel Key: Heraclitus (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which position holds that the material world is just a complex of sensations?", "options": ["Functionalism", "Dualism", "Objective materialism", "Subjective idealism"], "correct": 3, "note": "Excel Key: Subjective idealism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Where did Descartes locate the connection between soul and body?", "options": ["Heart", "Spinal cord", "Cerebellum", "Pineal gland"], "correct": 3, "note": "Excel Key: Pineal gland (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, Sechenov and Pavlov traced:", "options": ["The reflex nature of mental processes", "The independence of soul from brain", "The immortality of the soul", "The existence of innate archetypes"], "correct": 0, "note": "Excel Key: The reflex nature of mental processes (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In the labor theory, what was decisive for the origin of consciousness?", "options": ["Solitary contemplation", "Collective labor and tool use mediated by speech", "Biological inheritance alone", "Purely mechanical reflexes"], "correct": 1, "note": "Excel Key: Collective labor and tool use mediated by speech (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which theory defines mental states by their causal role rather than their substance?", "options": ["Idealism", "Functionalism", "Dualism", "Logical behaviorism"], "correct": 1, "note": "Excel Key: Functionalism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Ryle and Hempel represent which theory of consciousness?", "options": ["Objective idealism", "Logical behaviorism", "Dualism", "Psychoanalysis"], "correct": 1, "note": "Excel Key: Logical behaviorism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which component is the ability to concentrate consciousness on an object of cognition?", "options": ["Attention", "Memory", "Imagination", "Emotion"], "correct": 0, "note": "Excel Key: Attention (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Forgotten or blurred information drifting from conscious awareness toward automatism belongs to:", "options": ["Self-consciousness", "Subconscious", "Rational thinking", "Sensory perception"], "correct": 1, "note": "Excel Key: Subconscious (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the defining function of language, according to the lecture?", "options": ["Emotional suppression", "Physical movement", "Biological reproduction", "Communication"], "correct": 3, "note": "Excel Key: Communication (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What does the strict form of the Sapir-Whorf hypothesis claim?", "options": ["Thinking is entirely independent of language", "All languages have identical structures", "Language is determined solely by climate", "Language determines thinking"], "correct": 3, "note": "Excel Key: Language determines thinking (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 5, "title": "5. Cognition and Creativity", "ru": "Познание и творчество", "questions": [{"q": "According to the lecture, how are knowledge and cognition related?", "options": ["Knowledge and cognition are identical", "Knowledge cannot be transmitted", "Cognition is the result of knowledge alone", "Knowledge is the result of cognition; cognition is the means of acquiring knowledge"], "correct": 3, "note": "Excel Key: Knowledge is the result of cognition; cognition is the means of acquiring knowledge (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which concept is broader, covering human cognitive activity of every kind?", "options": ["Ontology", "Gnoseology", "Axiology", "Aesthetics"], "correct": 1, "note": "Excel Key: Gnoseology (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which position denies that the essence of things can be known?", "options": ["Gnosticism", "Agnosticism", "Empiricism", "Rationalism"], "correct": 1, "note": "Excel Key: Agnosticism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who coined the term \"agnosticism\"?", "options": ["Francis Bacon", "Thomas Huxley", "David Hume", "John Locke"], "correct": 1, "note": "Excel Key: Thomas Huxley (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In Kant's philosophy, \"things-in-themselves\" are:", "options": ["Conventions invented by society", "Innate ideas of reason", "Things existing independently of the knower, which can be thought but not cognized", "Sensory appearances that are fully knowable"], "correct": 2, "note": "Excel Key: Things existing independently of the knower, which can be thought but not cognized (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who is named as the founder of skepticism?", "options": ["Pyrrho of Elis", "Aristotle", "Plato", "Zeno of Citium"], "correct": 0, "note": "Excel Key: Pyrrho of Elis (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The object of cognition is:", "options": ["The method of reasoning alone", "The person performing cognition", "The fragment of being toward which cognitive activity is directed", "The final statement of a theory"], "correct": 2, "note": "Excel Key: The fragment of being toward which cognitive activity is directed (Based on prior lecture answer key; confirm against slides.)"}, {"q": "For which thinker is cognition the soul's recollection of ideas?", "options": ["Bacon", "Aristotle", "Plato", "Locke"], "correct": 2, "note": "Excel Key: Plato (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to Descartes, which ideas are independent of experience?", "options": ["Innate ideas", "Ideas invented by imagination", "Ideas acquired from sensory experience", "Adventitious ideas"], "correct": 0, "note": "Excel Key: Innate ideas (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of Bacon's idols arises from distortions produced by words?", "options": ["Idols of the Market", "Idols of the Tribe", "Idols of the Cave", "Idols of the Theatre"], "correct": 0, "note": "Excel Key: Idols of the Market (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which position holds that sensory experience is the main or only source of knowledge?", "options": ["Idealism", "Rationalism", "Empiricism", "Agnosticism"], "correct": 2, "note": "Excel Key: Empiricism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of the following is a form of sensory cognition?", "options": ["Inference", "Perception", "Judgment", "Concept"], "correct": 1, "note": "Excel Key: Perception (Based on prior lecture answer key; confirm against slides.)"}, {"q": "A new judgment deduced from several interrelated judgments is:", "options": ["Sensation", "Representation", "Inference", "Perception"], "correct": 2, "note": "Excel Key: Inference (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the classical definition of truth?", "options": ["Internal consistency alone", "Practical usefulness alone", "Correspondence of thought to reality", "Agreement among people alone"], "correct": 2, "note": "Excel Key: Correspondence of thought to reality (Based on prior lecture answer key; confirm against slides.)"}, {"q": "How does a lie differ from a fallacy?", "options": ["A lie is deliberate distortion; a fallacy is an error in knowledge", "A fallacy is deliberate but a lie is accidental", "Both are always deliberate", "Both are necessarily true judgments"], "correct": 0, "note": "Excel Key: A lie is deliberate distortion; a fallacy is an error in knowledge (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 6, "title": "6. Philosophy of Science and Education", "ru": "Философия науки и образования", "questions": [{"q": "The word \"science\" comes from the Latin scientia, which means:", "options": ["Wisdom", "Knowledge", "Nature", "Craft"], "correct": 1, "note": "Excel Key: Knowledge (Based on prior lecture answer key; confirm against slides.)"}, {"q": "When did science in the modern sense take shape?", "options": ["10th–11th centuries", "19th–20th centuries", "5th–4th centuries BC", "16th–17th centuries"], "correct": 3, "note": "Excel Key: 16th–17th centuries (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which criterion requires that statements be testable in principle and open to refutation?", "options": ["Systematicity", "Verifiability", "Rationality", "Deducibility"], "correct": 1, "note": "Excel Key: Verifiability (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The criterion of objectivity means that:", "options": ["Theories cannot be revised", "Knowledge depends entirely on personal preference", "Claims are accepted because of authority", "Nature is known as it is, without subjective or supernatural additions"], "correct": 3, "note": "Excel Key: Nature is known as it is, without subjective or supernatural additions (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who is considered the founder of the institutional approach to science?", "options": ["Robert Merton", "Karl Popper", "Herbert Spencer", "Auguste Comte"], "correct": 0, "note": "Excel Key: Robert Merton (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Institutionalization means:", "options": ["Eliminating all social institutions", "Formalizing relations into organized structures with hierarchy and rules", "Rejecting professional standards", "Replacing theories with opinions"], "correct": 1, "note": "Excel Key: Formalizing relations into organized structures with hierarchy and rules (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of these belongs to the engineering (applied) sciences?", "options": ["Ethics", "Pure logic", "Metaphysics", "Electrical engineering"], "correct": 3, "note": "Excel Key: Electrical engineering (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Methods used across many areas of scientific research belong to which level of methodology?", "options": ["Discipline-specific methodology", "Philosophical worldview alone", "General scientific methodology", "Everyday intuition"], "correct": 2, "note": "Excel Key: General scientific methodology (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of the following is an empirical method?", "options": ["Formalization", "Idealization", "Axiomatization", "Experiment"], "correct": 3, "note": "Excel Key: Experiment (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Building theories from axioms that need no proof is called:", "options": ["Comparison", "Observation", "Measurement", "Axiomatization"], "correct": 3, "note": "Excel Key: Axiomatization (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who is the founder of positivism?", "options": ["Herbert Spencer", "Auguste Comte", "John Locke", "Karl Marx"], "correct": 1, "note": "Excel Key: Auguste Comte (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the correct order of Comte's three stages?", "options": ["Theological → Positive → Metaphysical", "Theological → Metaphysical → Positive", "Positive → Theological → Metaphysical", "Metaphysical → Positive → Theological"], "correct": 1, "note": "Excel Key: Theological → Metaphysical → Positive (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which thinker proposed that philosophy should be the logic of science, built on inductive logic?", "options": ["Descartes", "John Stuart Mill", "Herbert Spencer", "Hegel"], "correct": 1, "note": "Excel Key: John Stuart Mill (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What did Comte call \"social physics\"?", "options": ["Astronomy", "Biology", "Psychology", "Sociology"], "correct": 3, "note": "Excel Key: Sociology (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In Spencer's classification, mathematics and logic are:", "options": ["Concrete sciences", "Applied sciences", "Abstract sciences", "Historical sciences"], "correct": 2, "note": "Excel Key: Abstract sciences (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 7, "title": "7. Philosophy of Man", "ru": "Философия человека (антропология)", "questions": [{"q": "How does philosophy approach man, compared with biology or medicine?", "options": ["Only as a biological organism", "Only as a collection of anatomical structures", "Only as a medical patient", "As an integral phenomenon, seeking his essence"], "correct": 3, "note": "Excel Key: As an integral phenomenon, seeking his essence (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, which question covers Kant's three questions?", "options": ["What is beauty?", "What is history?", "What is man?", "What is matter?"], "correct": 2, "note": "Excel Key: What is man? (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which paradigm of modern anthropology gives labor the decisive role in the transformation of the ape into man?", "options": ["Marxist paradigm", "Social Darwinist paradigm", "Psychoanalytic paradigm", "Existential paradigm"], "correct": 0, "note": "Excel Key: Marxist paradigm (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Freud, Jung, Adler and Lacan belong to which paradigm?", "options": ["Social Darwinist paradigm", "Existential paradigm", "Marxist paradigm", "Psychoanalytic paradigm"], "correct": 3, "note": "Excel Key: Psychoanalytic paradigm (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who defined man as a political animal?", "options": ["Aristotle", "Nietzsche", "Descartes", "Plato"], "correct": 0, "note": "Excel Key: Aristotle (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who said that man is \"the measure of all things\"?", "options": ["Socrates", "Protagoras", "Heraclitus", "Parmenides"], "correct": 1, "note": "Excel Key: Protagoras (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In the ancient Indian view, what determines a person's next birth?", "options": ["Karma, the sum of past deeds", "Social rank alone", "The position of the stars", "Random chance alone"], "correct": 0, "note": "Excel Key: Karma, the sum of past deeds (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which Renaissance thinker held that man is the creator of himself?", "options": ["Pico della Mirandola", "Augustine", "Thomas Aquinas", "John Locke"], "correct": 0, "note": "Excel Key: Pico della Mirandola (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which thinker called man a \"thinking reed\"?", "options": ["Immanuel Kant", "René Descartes", "Karl Marx", "Blaise Pascal"], "correct": 3, "note": "Excel Key: Blaise Pascal (Based on prior lecture answer key; confirm against slides.)"}, {"q": "E. Cassirer described man as:", "options": ["An unfinished project", "A political animal", "A self-winding machine", "An animal that creates symbols"], "correct": 3, "note": "Excel Key: An animal that creates symbols (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which biological feature gives a wider field of view and frees the hands for labor?", "options": ["Color binocular vision", "Upright walking", "A large brain", "An S-shaped spine"], "correct": 1, "note": "Excel Key: Upright walking (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which concept emphasizes a person's social role and the qualities acquired in interaction with society?", "options": ["Personality", "Heredity", "Individual", "Individuality"], "correct": 0, "note": "Excel Key: Personality (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The process of absorbing social norms, values and knowledge is called:", "options": ["Reflection", "Individualization", "Biological adaptation", "Socialization"], "correct": 3, "note": "Excel Key: Socialization (Based on prior lecture answer key; confirm against slides.)"}, {"q": "At which stage of socialization are imitation and identification the main forms?", "options": ["Old age", "Childhood", "Maturity", "Youth"], "correct": 1, "note": "Excel Key: Childhood (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, what forms the core of the personality?", "options": ["Physical strength and appearance", "Heredity and anatomy alone", "Social status and wealth", "Self-consciousness and self-esteem"], "correct": 3, "note": "Excel Key: Self-consciousness and self-esteem (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 8, "title": "8. Society and Culture", "ru": "Общество и культура", "questions": [{"q": "In which sense does philosophy use the words \"social\" and \"society\"?", "options": ["Narrow sense only", "Biological sense only", "Legal sense only", "Broad sense"], "correct": 3, "note": "Excel Key: Broad sense (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the subject of social philosophy?", "options": ["Society as an integral, self-developing and self-reproducing system", "Individual physiology", "The classification of artworks", "The structure of physical matter"], "correct": 0, "note": "Excel Key: Society as an integral, self-developing and self-reproducing system (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of E. Shils's signs of society is the basis of social space?", "options": ["A single profession", "Personal wealth", "Common language alone", "Territory"], "correct": 3, "note": "Excel Key: Territory (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In Parsons's model, which subsystem adapts to changing conditions and distributes resources?", "options": ["Economy", "Legal system", "Politics", "Education"], "correct": 0, "note": "Excel Key: Economy (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who is associated with the view of society as individuals bound by a contract to ensure survival?", "options": ["Herbert Spencer", "Karl Marx", "Thomas Hobbes", "Georg Hegel"], "correct": 2, "note": "Excel Key: Thomas Hobbes (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the materialistic concept, what is the basis of society's development?", "options": ["Geographical isolation", "Individual imagination alone", "Material production", "Religious belief alone"], "correct": 2, "note": "Excel Key: Material production (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who wrote \"Utopia\"?", "options": ["Jean-Jacques Rousseau", "Francis Bacon", "Plato", "Thomas More"], "correct": 3, "note": "Excel Key: Thomas More (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What did the Latin word \"culture\" first mean?", "options": ["Political authority", "Religious worship", "Cultivation of land", "Written law"], "correct": 2, "note": "Excel Key: Cultivation of land (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Whose definition calls culture a \"complex whole\" including knowledge, belief, art, morals, law and custom?", "options": ["Max Weber", "Raymond Williams", "Ernst Cassirer", "Edward Tylor"], "correct": 3, "note": "Excel Key: Edward Tylor (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The axiological approach understands culture as:", "options": ["A system of values and a hierarchy of ideals and meanings", "An exclusively technological process", "A collection of biological instincts", "A purely geographical territory"], "correct": 0, "note": "Excel Key: A system of values and a hierarchy of ideals and meanings (Based on prior lecture answer key; confirm against slides.)"}, {"q": "A type of counterculture persecuted by the authorities and opposed to official politics is called:", "options": ["Folk culture", "Professional subculture", "Underground", "Elite culture"], "correct": 2, "note": "Excel Key: Underground (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who is associated with the view of culture as adaptation to nature and its conquest?", "options": ["Jacques Derrida", "Karl Marx", "Gilles Deleuze", "Ernst Cassirer"], "correct": 1, "note": "Excel Key: Karl Marx (Provisional answer; the lecture does not identify the author. Verify with the instructor.)"}, {"q": "Which authors view culture as the result of symbolization?", "options": ["Ernst Cassirer and Leslie White", "Comte and Spencer", "Marx and Engels", "Hobbes and Locke"], "correct": 0, "note": "Excel Key: Ernst Cassirer and Leslie White (Supplementary answer; verify with the instructor.)"}, {"q": "The term \"rhizome\" is used by which theory of culture?", "options": ["Social Darwinism", "Positivism", "Classical materialism", "Postmodernist theory"], "correct": 3, "note": "Excel Key: Postmodernist theory (Supplementary answer; verify with the instructor.)"}, {"q": "Which concepts are central to the feminist theory of culture?", "options": ["Substance, essence and accident", "Gender, patriarchy and gender inequality", "Supply, demand and prices", "Matter, motion and space"], "correct": 1, "note": "Excel Key: Gender, patriarchy and gender inequality (Supplementary answer; verify with the instructor.)"}]}, {"id": 9, "title": "9. Philosophy of History", "ru": "Философия истории", "questions": [{"q": "Who is called \"the father of history\"?", "options": ["Voltaire", "Herodotus", "Polybius", "Thucydides"], "correct": 1, "note": "Excel Key: Herodotus (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who first used the term \"philosophy of history\"?", "options": ["Voltaire", "Herder", "Vico", "Hegel"], "correct": 0, "note": "Excel Key: Voltaire (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which model sees world history as an eternal cycle of rise, stagnation and decline?", "options": ["Cyclic model", "Unilinear model", "Spiral model", "Linear model"], "correct": 0, "note": "Excel Key: Cyclic model (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In the spiral model of history:", "options": ["History has no change or movement", "Events repeat in exactly the same form", "Cycles recur without a complete return to the previous stage", "History follows a straight line without cycles"], "correct": 2, "note": "Excel Key: Cycles recur without a complete return to the previous stage (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In the Christian approach, history is:", "options": ["Mankind matures under God's guidance from creation to Judgment Day", "History is a sequence of unrelated accidents", "History is an endless cycle without a goal", "History is driven only by economic exchange"], "correct": 0, "note": "Excel Key: Mankind matures under God's guidance from creation to Judgment Day (Based on prior lecture answer key; confirm against slides.)"}, {"q": "For Hegel, the criterion of historical development is:", "options": ["Consciousness of freedom", "Population size", "Technological output alone", "Territorial expansion"], "correct": 0, "note": "Excel Key: Consciousness of freedom (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In the Marxist scheme, which formation directly follows slavery?", "options": ["Communist formation", "Primitive communal formation", "Feudal formation", "Capitalist formation"], "correct": 2, "note": "Excel Key: Feudal formation (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The idea of the \"Axial Time\" belongs to:", "options": ["Arnold Toynbee", "Karl Jaspers", "Giambattista Vico", "Oswald Spengler"], "correct": 1, "note": "Excel Key: Karl Jaspers (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, which cycle type prevails in small systems such as the family?", "options": ["Pendulum-like cycle", "Linear development", "Unilinear development", "Spiral development"], "correct": 0, "note": "Excel Key: Pendulum-like cycle (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of these is an objective factor of history?", "options": ["A leader's personal ambition", "An individual's political decision", "A historian's preferences", "Natural and climatic conditions"], "correct": 3, "note": "Excel Key: Natural and climatic conditions (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The Latin word progressus means:", "options": ["Repetition", "Stagnation", "Return backward", "Movement forward"], "correct": 3, "note": "Excel Key: Movement forward (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of these is an example of evolutionary development?", "options": ["Violent revolution", "Sudden collapse of the state", "Reforms", "Military coup"], "correct": 2, "note": "Excel Key: Reforms (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which view of the historical process is described as the dominant one?", "options": ["Radical denial of all historical unity", "History as unrelated events only", "Purely individual biography", "Single, integral view of history"], "correct": 3, "note": "Excel Key: Single, integral view of history (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In the religious argument for the unity of history, what directs history?", "options": ["Economic competition alone", "Divine will", "Individual ambition alone", "Random chance alone"], "correct": 1, "note": "Excel Key: Divine will (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The pluralistic view of history holds that:", "options": ["History is directed by one universal law alone", "Civilizations develop independently without a single historical process", "Every society follows an identical sequence", "All societies develop at the same pace"], "correct": 1, "note": "Excel Key: Civilizations develop independently without a single historical process (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 10, "title": "10. Philosophy of Freedom", "ru": "Философия свободы", "questions": [{"q": "Who called man a \"choosing being\"?", "options": ["Jean-Paul Sartre", "Erich Fromm", "Antonio Gramsci", "Georg Lukács"], "correct": 3, "note": "Excel Key: Georg Lukács (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, how is freedom related to responsibility?", "options": ["Freedom is proportional to responsibility", "Responsibility eliminates all choice", "Freedom excludes responsibility", "Freedom is unrelated to consequences"], "correct": 0, "note": "Excel Key: Freedom is proportional to responsibility (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who held that some people are free and some are slaves by nature?", "options": ["Rousseau", "Spinoza", "Aristotle", "Kant"], "correct": 2, "note": "Excel Key: Aristotle (Based on prior lecture answer key; confirm against slides.)"}, {"q": "For Spinoza, freedom is:", "options": ["Realized necessity", "Absence of all natural laws", "Complete independence from society", "Unlimited arbitrary choice"], "correct": 0, "note": "Excel Key: Realized necessity (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which thinker saw freedom as democracy and the equality of all before the law?", "options": ["Hegel", "Jean-Jacques Rousseau", "Spinoza", "Fichte"], "correct": 1, "note": "Excel Key: Jean-Jacques Rousseau (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Negative freedom is described as:", "options": ["Freedom for full self-realization", "Freedom as knowledge of necessity", "Freedom from dependence on external forces", "Freedom as moral duty alone"], "correct": 2, "note": "Excel Key: Freedom from dependence on external forces (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which philosophical current speaks of man being \"doomed\" to freedom?", "options": ["Existentialism", "Empiricism", "Positivism", "Stoicism"], "correct": 0, "note": "Excel Key: Existentialism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Freedom to dispose of all types of one's property is called:", "options": ["Religious freedom", "Economic freedom", "Moral freedom", "Political freedom"], "correct": 1, "note": "Excel Key: Economic freedom (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Moral freedom is defined as:", "options": ["Freedom to elect representatives", "Choice between good and evil", "Freedom to move geographically", "Freedom to own property"], "correct": 1, "note": "Excel Key: Choice between good and evil (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the lecture, which stage of society eliminates non-economic coercion?", "options": ["Feudal society", "Slave-owning society", "Industrial society", "Primitive society"], "correct": 2, "note": "Excel Key: Industrial society (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Civil and political rights belong to which generation of human rights?", "options": ["Third generation", "Fourth generation", "Second generation", "First generation"], "correct": 3, "note": "Excel Key: First generation (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The rights to work, education and social security belong to which generation?", "options": ["Fourth generation", "Second generation", "First generation", "Third generation"], "correct": 1, "note": "Excel Key: Second generation (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Peace, development and self-determination are examples of:", "options": ["Private property rights", "Third-generation human rights", "Second-generation human rights", "First-generation human rights"], "correct": 1, "note": "Excel Key: Third-generation human rights (Based on prior lecture answer key; confirm against slides.)"}, {"q": "A worldview that sees reality as predetermined and excludes new possibilities is:", "options": ["Voluntarism", "Existentialism", "Fatalism", "Liberalism"], "correct": 2, "note": "Excel Key: Fatalism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which trend takes will as the highest principle of social existence?", "options": ["Fatalism", "Determinism", "Voluntarism", "Liberalism"], "correct": 2, "note": "Excel Key: Voluntarism (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 11, "title": "11. Philosophy of Values and Ethics", "ru": "Аксиология и этика", "questions": [{"q": "Axiology is the philosophical doctrine of:", "options": ["Values", "Knowledge", "Being", "Art"], "correct": 0, "note": "Excel Key: Values (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the objective view, value is:", "options": ["An emotional response alone", "An arbitrary personal preference", "A purely subjective judgment", "An attribute of a thing that exists in itself"], "correct": 3, "note": "Excel Key: An attribute of a thing that exists in itself (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which thinker found the source of value in emotional acts of love and hatred?", "options": ["Immanuel Kant", "Max Scheler", "Franz Brentano", "Friedrich Hegel"], "correct": 2, "note": "Excel Key: Franz Brentano (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Classifying values as universal, national, group and individual is a classification by:", "options": ["By carrier", "By content", "By significance", "By time of existence"], "correct": 0, "note": "Excel Key: By carrier (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of these is a spiritual value?", "options": ["Means of production", "Economic property", "Truth", "Technical equipment"], "correct": 2, "note": "Excel Key: Truth (Based on prior lecture answer key; confirm against slides.)"}, {"q": "With which thinker did \"ethics\" become a term and a discipline?", "options": ["Epicurus", "Socrates", "Plato", "Aristotle"], "correct": 3, "note": "Excel Key: Aristotle (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which is the positive form of the golden rule?", "options": ["Treat others only according to their social rank", "Treat others as you would want them to treat you", "Follow every custom without reflection", "Pursue personal benefit regardless of others"], "correct": 1, "note": "Excel Key: Treat others as you would want them to treat you (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Why, according to Socrates, does no one do evil willingly?", "options": ["Everyone desires good; evil results from ignorance or error", "Virtue is impossible to learn", "Moral behavior depends only on punishment", "Evil is always chosen with full knowledge"], "correct": 0, "note": "Excel Key: Everyone desires good; evil results from ignorance or error (Based on prior lecture answer key; confirm against slides.)"}, {"q": "For Aristotle, courage is the golden mean between:", "options": ["Cowardice and recklessness", "Generosity and greed", "Pride and humility", "Justice and injustice"], "correct": 0, "note": "Excel Key: Cowardice and recklessness (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which are named as the highest virtues of medieval ethics?", "options": ["Pleasure, honor and fame", "Faith, hope and love", "Wisdom, power and wealth", "Freedom, equality and property"], "correct": 1, "note": "Excel Key: Faith, hope and love (Based on prior lecture answer key; confirm against slides.)"}, {"q": "For Spinoza, freedom is:", "options": ["Absence of all obligations", "Recognized necessity", "Freedom from all natural laws", "Unlimited free will"], "correct": 1, "note": "Excel Key: Recognized necessity (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to Kant's categorical imperative, a person should never be treated:", "options": ["Merely as a means to an end", "As a rational moral agent", "As an end in themselves", "With respect for dignity"], "correct": 0, "note": "Excel Key: Merely as a means to an end (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which term refers to the principles of real, practical behavior, the \"world of reality\"?", "options": ["Axiology", "Ideals", "Mores", "Ontology"], "correct": 2, "note": "Excel Key: Mores (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the main motive at the conventional stage of moral culture?", "options": ["Fear of punishment alone", "Shame and honor", "Autonomous self-regulation", "Economic profit"], "correct": 1, "note": "Excel Key: Shame and honor (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is the autonomous stage of moral culture based on?", "options": ["Self-regulation", "Blind obedience to custom", "External punishment alone", "Social approval alone"], "correct": 0, "note": "Excel Key: Self-regulation (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 12, "title": "12. Philosophy of Art", "ru": "Эстетика и философия искусства", "questions": [{"q": "In which era did art originate, according to the lecture?", "options": ["Middle Ages", "Bronze Age", "Neolithic era", "Late Paleolithic era"], "correct": 3, "note": "Excel Key: Late Paleolithic era (Based on prior lecture answer key; confirm against slides.)"}, {"q": "The Latin words ars, artis mean:", "options": ["Law, justice", "Craft, occupation", "Truth, knowledge", "Beauty, harmony"], "correct": 1, "note": "Excel Key: Craft, occupation (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which function of art restores lost spiritual harmony and preserves mental balance?", "options": ["Cognitive-heuristic function", "Anticipation function", "Consolation-compensatory function", "Socially transformative function"], "correct": 2, "note": "Excel Key: Consolation-compensatory function (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of these is a temporal art?", "options": ["Painting", "Music", "Sculpture", "Architecture"], "correct": 1, "note": "Excel Key: Music (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In the narrow sense, the word \"art\" means:", "options": ["Fine art", "All scientific knowledge", "Any skilled occupation", "Every form of practical labor"], "correct": 0, "note": "Excel Key: Fine art (Supplementary answer; verify with the instructor.)"}, {"q": "Who made aesthetics a discipline of its own?", "options": ["Georg Hegel", "Alexander Baumgarten", "Immanuel Kant", "Friedrich Nietzsche"], "correct": 1, "note": "Excel Key: Alexander Baumgarten (Based on prior lecture answer key; confirm against slides.)"}, {"q": "For Socrates, beauty is:", "options": ["The useful and expedient", "The purely mathematical", "The absolute absence of purpose", "The expression of repressed instincts"], "correct": 0, "note": "Excel Key: The useful and expedient (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Plato understood art as:", "options": ["Pure abstraction", "Sublimation", "Mimesis (imitation)", "Catharsis"], "correct": 2, "note": "Excel Key: Mimesis (imitation) (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which thinker connected tragedy with catharsis?", "options": ["Aristotle", "Socrates", "Kant", "Plato"], "correct": 0, "note": "Excel Key: Aristotle (Based on prior lecture answer key; confirm against slides.)"}, {"q": "For Kant, the experience of beauty is tied to:", "options": ["Financial value", "The desire to possess the object", "Disinterested, pure contemplation", "Practical usefulness alone"], "correct": 2, "note": "Excel Key: Disinterested, pure contemplation (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to Nietzsche, which principle is expressed in music and dance?", "options": ["Categorical imperative", "Principle of sufficient reason", "Dionysian principle", "Apollonian principle"], "correct": 2, "note": "Excel Key: Dionysian principle (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Freud saw art as:", "options": ["A purely economic activity", "Direct imitation of eternal ideas", "Sublimation of repressed instincts", "A system of mathematical proofs"], "correct": 2, "note": "Excel Key: Sublimation of repressed instincts (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Pointed arches and verticality of composition are features of which style?", "options": ["Gothic", "Baroque", "Romanesque", "Classicism"], "correct": 0, "note": "Excel Key: Gothic (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which style is a return to the ideal images of antiquity?", "options": ["Gothic", "Expressionism", "Classicism", "Surrealism"], "correct": 2, "note": "Excel Key: Classicism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which modernist movement makes the subconscious the source of creativity?", "options": ["Impressionism", "Surrealism", "Realism", "Classicism"], "correct": 1, "note": "Excel Key: Surrealism (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 13, "title": "13. Philosophy of Religion", "ru": "Философия религии", "questions": [{"q": "Which approach describes religion as a form of experience tied to faith in the sacred?", "options": ["Materialist approach", "Sacred approach", "Epistemological approach", "Ontological approach"], "correct": 1, "note": "Excel Key: Sacred approach (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which view holds that God created the world and its natural laws but does not interfere with them?", "options": ["Deism", "Pantheism", "Polytheism", "Theism"], "correct": 0, "note": "Excel Key: Deism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In pantheism, God is:", "options": ["A person separate from nature", "A creator who remains entirely outside nature", "A force present in nature and inseparable from it", "One of many independent gods"], "correct": 2, "note": "Excel Key: A force present in nature and inseparable from it (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Who held that man creates God by transferring his best spiritual qualities to an imaginary being?", "options": ["Thomas Aquinas", "Augustine", "René Descartes", "Ludwig Feuerbach"], "correct": 3, "note": "Excel Key: Ludwig Feuerbach (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Belief in a kinship between a group of people and a mythical animal or plant ancestor is:", "options": ["Shamanism", "Animism", "Totemism", "Fetishism"], "correct": 2, "note": "Excel Key: Totemism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of these is a national religion of ancient and modern Japan?", "options": ["Zoroastrianism", "Shintoism", "Judaism", "Hinduism"], "correct": 1, "note": "Excel Key: Shintoism (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What does the word \"Buddha\" mean?", "options": ["Priest", "Creator", "Enlightened one", "Prophet"], "correct": 2, "note": "Excel Key: Enlightened one (Based on prior lecture answer key; confirm against slides.)"}, {"q": "According to the Four Noble Truths, what causes suffering?", "options": ["Compassion for others", "Physical exercise", "Desire and craving for existence", "Knowledge alone"], "correct": 2, "note": "Excel Key: Desire and craving for existence (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In which branch of Buddhism do Bodhisattvas help lay people toward salvation?", "options": ["Jainism", "Mahayana", "Theravada", "Shintoism"], "correct": 1, "note": "Excel Key: Mahayana (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In which century did Christianity arise?", "options": ["7th century AD", "1st century AD", "6th century BC", "4th century AD"], "correct": 1, "note": "Excel Key: 1st century AD (Based on prior lecture answer key; confirm against slides.)"}, {"q": "In what year did Christianity split into the Roman Catholic and Orthodox churches?", "options": ["1054", "622", "1517", "1453"], "correct": 0, "note": "Excel Key: 1054 (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which movement produced Protestantism?", "options": ["Reformation", "Counter-Reformation", "Renaissance", "Enlightenment"], "correct": 0, "note": "Excel Key: Reformation (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which event of 622 begins the Muslim calendar?", "options": ["Muhammad's migration from Mecca to Medina", "The conquest of Constantinople", "The birth of Muhammad", "The first Crusade"], "correct": 0, "note": "Excel Key: Muhammad's migration from Mecca to Medina (Based on prior lecture answer key; confirm against slides.)"}, {"q": "What is Sharia?", "options": ["A collection of Greek philosophical texts", "A set of principles and rules of behavior obligatory for Muslims", "A Buddhist path to enlightenment", "A Christian sacrament"], "correct": 1, "note": "Excel Key: A set of principles and rules of behavior obligatory for Muslims (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which of these is one of the five pillars of Islam?", "options": ["Baptism", "Pilgrimage to Jerusalem as an obligation", "Fasting during Ramadan", "Observing the Sabbath"], "correct": 2, "note": "Excel Key: Fasting during Ramadan (Based on prior lecture answer key; confirm against slides.)"}]}, {"id": 14, "title": "14. Hedonism, Stoicism and Absurdism", "ru": "Гедонизм, стоицизм и абсурдизм", "questions": [{"q": "According to hedonism, what is the highest good?", "options": ["Pleasure", "Knowledge alone", "Virtue alone", "Political power"], "correct": 0, "note": "Excel Key: Pleasure (Supplementary answer; verify with the instructor.)"}, {"q": "Who is regarded as the founder of the Cyrenaic school of hedonism?", "options": ["Zeno of Citium", "Epicurus", "Aristippus of Cyrene", "Socrates"], "correct": 2, "note": "Excel Key: Aristippus of Cyrene (Supplementary answer; verify with the instructor.)"}, {"q": "For Epicurus, the highest pleasure is:", "options": ["Absence of bodily pain and mental disturbance", "Constant pursuit of intense sensations", "Political fame", "Unlimited wealth"], "correct": 0, "note": "Excel Key: Absence of bodily pain and mental disturbance (Supplementary answer; verify with the instructor.)"}, {"q": "What was Epicurus's view of death?", "options": ["Death must always be feared", "Death is the only source of knowledge", "Man and death never meet, so there is nothing to fear", "Death is the highest physical pleasure"], "correct": 2, "note": "Excel Key: Man and death never meet, so there is nothing to fear (Based on prior lecture answer key; confirm against slides.)"}, {"q": "Which philosopher distinguished between higher and lower pleasures?", "options": ["Immanuel Kant", "Jeremy Bentham", "John Stuart Mill", "Baruch Spinoza"], "correct": 2, "note": "Excel Key: John Stuart Mill (Supplementary answer; verify with the instructor.)"}, {"q": "Who founded Stoicism?", "options": ["Aristippus of Cyrene", "Zeno of Citium", "Epicurus", "Pyrrho of Elis"], "correct": 1, "note": "Excel Key: Zeno of Citium (Supplementary answer; verify with the instructor.)"}, {"q": "For the Stoics, the only true good is:", "options": ["Virtue", "Fame", "Wealth", "Pleasure"], "correct": 0, "note": "Excel Key: Virtue (Supplementary answer; verify with the instructor.)"}, {"q": "According to Epictetus, which of these is \"up to us\"?", "options": ["External events", "Our judgments and choices", "Other people's opinions", "Our reputation"], "correct": 1, "note": "Excel Key: Our judgments and choices (Supplementary answer; verify with the instructor.)"}, {"q": "The Stoic ideal of apatheia means:", "options": ["The pursuit of intense pleasure", "Dependence on external approval", "Complete rejection of rational thought", "Freedom from destructive passions"], "correct": 3, "note": "Excel Key: Freedom from destructive passions (Supplementary answer; verify with the instructor.)"}, {"q": "Which Stoic was a Roman emperor and wrote the \"Meditations\"?", "options": ["Marcus Aurelius", "Seneca", "Cicero", "Epictetus"], "correct": 0, "note": "Excel Key: Marcus Aurelius (Supplementary answer; verify with the instructor.)"}, {"q": "Which thinker is most closely associated with the philosophy of the absurd?", "options": ["René Descartes", "John Locke", "Francis Bacon", "Albert Camus"], "correct": 3, "note": "Excel Key: Albert Camus (Supplementary answer; verify with the instructor.)"}, {"q": "For Camus, the absurd arises from:", "options": ["The attainment of perfect knowledge", "The universal presence of divine purpose", "The harmony between reason and nature", "The conflict between the human search for meaning and the silent universe"], "correct": 3, "note": "Excel Key: The conflict between the human search for meaning and the silent universe (Supplementary answer; verify with the instructor.)"}, {"q": "Which mythical figure does Camus use to illustrate the absurd condition?", "options": ["Odysseus", "Sisyphus", "Orpheus", "Prometheus"], "correct": 1, "note": "Excel Key: Sisyphus (Supplementary answer; verify with the instructor.)"}, {"q": "How does Camus say a person should respond to the absurd?", "options": ["Accept the absurd and live in revolt without escaping into false hope", "Seek certainty in metaphysical hope", "Ignore the absurd through unquestioned belief", "Abandon life as meaningless"], "correct": 0, "note": "Excel Key: Accept the absurd and live in revolt without escaping into false hope (Supplementary answer; verify with the instructor.)"}, {"q": "What does Camus call the leap into religious or metaphysical hope that escapes the absurd?", "options": ["Philosophical suicide", "Ataraxia", "Dialectical materialism", "Categorical imperative"], "correct": 0, "note": "Excel Key: Philosophical suicide (Supplementary answer; verify with the instructor.)"}]}];
+const DATA_OLD = [{"id": 1, "title": "Block 1 (Questions 1–20)", "ru": "Мировоззрение, предмет и основной вопрос философии", "questions": [{"num": 1, "q": "The specificity of the mythological worldview:", "options": ["The unity of man and the world", "Logical representation of the world", "Believing in one God", "Reasoning and proving", "Expressing inner side of the man"], "correct": 0, "note": "Old Base Question #1 — Key answer: The unity of man and the world"}, {"num": 2, "q": "Philosophical worldview has its own specifics:", "options": ["based on the logical method of cognition", "based on the rational level of knowledge", "has its own set of concepts, categories, special terms.", "is a system of knowledge", "all answer are correct"], "correct": 4, "note": "Old Base Question #2 — Key answer: all answer are correct"}, {"num": 3, "q": "The object of philosophy:", "options": ["the man and society", "the nature and the god", "the being and reality", "the world and the man", "mind and thinking"], "correct": 3, "note": "Old Base Question #3 — Key answer: the world and the man"}, {"num": 4, "q": "The subject of philosophy is:", "options": ["the most general laws and patterns of development and functioning of human society, thinking and  the universe", "the fundamental principles of being", "the Arche", "the man in the world", "space and time"], "correct": 0, "note": "Old Base Question #4 — Key answer: the most general laws and patterns of development and functioning of human society, thinking and  the universe"}, {"num": 5, "q": "The main divisions of philosophy:", "options": ["Sociology, culture, myth, religion", "Physics, psychology, chemistry", "Science, art, moral, politics", "Gnoseology, ontology, ethics, aesthetics", "Worldview, religion, mythology"], "correct": 3, "note": "Old Base Question #5 — Key answer: Gnoseology, ontology, ethics, aesthetics"}, {"num": 6, "q": "Which function doesn’t belong to philosophy:", "options": ["Worldview", "Scientific", "Ideological", "Critical", "Methodological"], "correct": 1, "note": "Old Base Question #6 — Key answer: Scientific"}, {"num": 7, "q": "The basic question of philosophy:", "options": ["What is primary: consciousness or matter?", "What is primary: egg or hen?", "What is primary: man or nature?", "To be or not to be?", "What is the essence of life?"], "correct": 0, "note": "Old Base Question #7 — Key answer: What is primary: consciousness or matter?"}, {"num": 8, "q": "The other side of the basic question of philosophy:", "options": ["Relation of thinking to being", "Is there the God?", "What is the meaning of life?", "Who created the man?", "What is reality?"], "correct": 0, "note": "Old Base Question #8 — Key answer: Relation of thinking to being"}, {"num": 9, "q": "Solution of the basic question of philosophy:", "options": ["Gnosticism and agnosticism", "Dualism and monism", "Materialism and idealism", "Naturalism and sociologism", "Theism and atheism"], "correct": 2, "note": "Old Base Question #9 — Key answer: Materialism and idealism"}, {"num": 10, "q": "Solution of the other side of the basic question of philosophy:", "options": ["Gnosticism and agnosticism", "Dualism and monism", "Materialism and idealism", "Naturalism and sociologism", "Theism and atheism"], "correct": 0, "note": "Old Base Question #10 — Key answer: Gnosticism and agnosticism"}, {"num": 11, "q": "Metaphysics in philosophy states:", "options": ["the world is unreal", "the world is flux", "the world is static, unchanging", "the world is real", "the world is complex"], "correct": 2, "note": "Old Base Question #11 — Key answer: the world is static, unchanging"}, {"num": 12, "q": "Dialectics in philosophy states:", "options": ["the world is unreal", "the world is flux", "the world is static, unchanging", "the world is real", "the world is complex"], "correct": 1, "note": "Old Base Question #12 — Key answer: the world is flux"}, {"num": 13, "q": "Consciousness is state of:", "options": ["mental", "perception", "sensation", "thinking", "feeling"], "correct": 3, "note": "Old Base Question #13 — Key answer: thinking"}, {"num": 14, "q": "The central problem of Consciousness:", "options": ["Ideality", "Reality", "Mind and body", "Truth", "Qualia"], "correct": 2, "note": "Old Base Question #14 — Key answer: Mind and body"}, {"num": 15, "q": "What does NOT belong to Sensory knowledge?", "options": ["sensations", "perceptions", "representations", "reasoning", "imagination"], "correct": 3, "note": "Old Base Question #15 — Key answer: reasoning"}, {"num": 16, "q": "What does NOT belong to Rational knowledge?", "options": ["concepts", "judgments", "conclusions", "intuition", "theories"], "correct": 3, "note": "Old Base Question #16 — Key answer: intuition"}, {"num": 17, "q": "True being according to Plato:", "options": ["atoms", "ideas", "things", "souls", "god"], "correct": 1, "note": "Old Base Question #17 — Key answer: ideas"}, {"num": 18, "q": "Being according to Aristotle:", "options": ["substance", "predicate", "quality", "quantity", "idea"], "correct": 0, "note": "Old Base Question #18 — Key answer: substance"}, {"num": 19, "q": "Being according to Heidegger:", "options": ["essence", "substance", "existence", "reality", "ideality"], "correct": 2, "note": "Old Base Question #19 — Key answer: existence"}, {"num": 20, "q": "Human according to Social Darwinism is:", "options": ["symbolic animal", "organism", "sentient being", "moral being", "social being"], "correct": 1, "note": "Old Base Question #20 — Key answer: organism"}]}, {"id": 2, "title": "Block 2 (Questions 21–40)", "ru": "Человек, Кант, тенгрианство, марксизм и экзистенциализм", "questions": [{"num": 21, "q": "Human according to Marxism:", "options": ["symbolic animal", "organism", "sentient being", "moral being", "social being"], "correct": 4, "note": "Old Base Question #21 — Key answer: social being"}, {"num": 22, "q": "Human according to Descartes:", "options": ["symbolic animal", "organism", "rational being", "moral being", "social being"], "correct": 2, "note": "Old Base Question #22 — Key answer: rational being"}, {"num": 23, "q": "Moral is an object of study of:", "options": ["axiology", "epistemology", "aesthetics", "ethics", "logics"], "correct": 3, "note": "Old Base Question #23 — Key answer: ethics"}, {"num": 24, "q": "«Things-in itself» by Kant is", "options": ["Thins we can cognize", "Things we cannot cognize", "Things existing", "Things non-existing", "Ideal things"], "correct": 1, "note": "Old Base Question #24 — Key answer: Things we cannot cognize"}, {"num": 25, "q": "«noumena» by Kant is", "options": ["Unknowable world", "Knowable world", "Reality", "Sensual images of objects", "Existence"], "correct": 0, "note": "Old Base Question #25 — Key answer: Unknowable world"}, {"num": 26, "q": "«phenomena» by Kant is", "options": ["World", "Reality", "Sensual images of objects", "Essence", "Existence"], "correct": 2, "note": "Old Base Question #26 — Key answer: Sensual images of objects"}, {"num": 27, "q": "Tengrism can be defined as:", "options": ["Monotheism", "Deism", "System of beliefs", "Philosophy", "Theism"], "correct": 2, "note": "Old Base Question #27 — Key answer: System of beliefs"}, {"num": 28, "q": "Shamanism is a form of:", "options": ["Spiritualism", "Totemism", "Magic", "Mythology", "Religion"], "correct": 2, "note": "Old Base Question #28 — Key answer: Magic"}, {"num": 29, "q": "Combination of different Beliefs, Faiths, Thoughts in one Unique Thinking System is called:", "options": ["Syncretism", "Natural philosophy", "Science", "Mythology", "Religion"], "correct": 0, "note": "Old Base Question #29 — Key answer: Syncretism"}, {"num": 30, "q": "Levy-Bruhl explained this quality by saying that the primitive mentality obeys something he called ‘the law of participation’, which means that thoughts can be joined by connections which having nothing in common with those of our logic. What did he mean?:", "options": ["Animism", "Totemism", "Mythology", "Magic", "Spiritualism"], "correct": 3, "note": "Old Base Question #30 — Key answer: Magic"}, {"num": 31, "q": "Kazakh nomads had various cults and rites. Which one was essential for Kazakh worldview?:", "options": ["Cult of ancestors", "Cult of the Sun", "Cult of the fire", "Cult of the earth", "Cult of the sky"], "correct": 0, "note": "Old Base Question #31 — Key answer: Cult of ancestors"}, {"num": 32, "q": "What is the name of philosophical system of Marxism?", "options": ["Objective idealism", "Subjective idealism", "Mechanical materialism", "Dialectical materialism", "Metaphysical materialism"], "correct": 3, "note": "Old Base Question #32 — Key answer: Dialectical materialism"}, {"num": 33, "q": "The central category of Marx’s Historical materialism:", "options": ["Politics", "Economics", "Forms of social consciousness", "Social-economic formation", "Industrial relations"], "correct": 3, "note": "Old Base Question #33 — Key answer: Social-economic formation"}, {"num": 34, "q": "Freedom in accordance with the teachings of Baruch Spinoza is:", "options": ["Human will", "God’s will", "Human action", "Recognized necessity", "Natural law"], "correct": 3, "note": "Old Base Question #34 — Key answer: Recognized necessity"}, {"num": 35, "q": "In the irrational philosophy of Soren Kierkegaard, the central problem is:", "options": ["The essence of man", "Rational thinking", "The problem of truth", "Human existence", "Knowledge of God"], "correct": 3, "note": "Old Base Question #35 — Key answer: Human existence"}, {"num": 36, "q": "The ethical ideal of Nietzsche's philosophy is:", "options": ["Hedonist", "Christian", "Muslim", "Stoick", "Superman"], "correct": 4, "note": "Old Base Question #36 — Key answer: Superman"}, {"num": 37, "q": "The main philosophical categories of Albert Camus:", "options": ["Being and thinking", "Absurdity and rebellion", "Existence and non-existence", "Essence and existence", "Life and death"], "correct": 1, "note": "Old Base Question #37 — Key answer: Absurdity and rebellion"}, {"num": 38, "q": "Why does Jean Paul Sartre believe that Existentialism is humanism?", "options": ["Man is a free creature", "Man himself determines his existence", "Man loves", "Man is a god-like creature", "Man creates"], "correct": 1, "note": "Old Base Question #38 — Key answer: Man himself determines his existence"}, {"num": 39, "q": "What layer of the human psyche was discovered by Sigmund Freud?", "options": ["Thinking", "Unconscious", "Archetypes", "Imagination", "Memory"], "correct": 1, "note": "Old Base Question #39 — Key answer: Unconscious"}, {"num": 40, "q": "What ancient Greek philosopher believed that the main task was self-knowledge:", "options": ["Plato", "Socrates", "Aristotle", "Thales", "Plotinus"], "correct": 1, "note": "Old Base Question #40 — Key answer: Socrates"}]}, {"id": 3, "title": "Block 3 (Questions 41–60)", "ru": "Аксиология, античность, восточная философия и идолы Бэкона", "questions": [{"num": 41, "q": "Translation of word “axiology”:", "options": ["Study of values.", "Cosmo centrism.", "Love Theo", "Pantheism", "Love Humanity."], "correct": 0, "note": "Old Base Question #41 — Key answer: Study of values."}, {"num": 42, "q": "“There are only two substances in the beginning of the world – thinking and extended substances (dualism) is from philosophy of…", "options": ["E.Kant", "D.Hume", "R.Descartes", "J.-P.Sartre", "Protagoras"], "correct": 2, "note": "Old Base Question #42 — Key answer: R.Descartes"}, {"num": 43, "q": "Theory of scientific knowledge is called as…", "options": ["Cognition", "Epistemology", "Social philosophy", "Feeling", "Axiology"], "correct": 1, "note": "Old Base Question #43 — Key answer: Epistemology"}, {"num": 44, "q": "The object of philosophy is:", "options": ["Cognition process and the place of man in this world", "World in whole and the place of man in this world.", "Human being.", "Truth, unconcealment.", "Mind at whole"], "correct": 1, "note": "Old Base Question #44 — Key answer: World in whole and the place of man in this world."}, {"num": 45, "q": "Ethic is:", "options": ["A study of nature, origin and limits of human cognition", "A study of wisdom", "A study of morality and moral behaviour", "Branch of physics", "World religion"], "correct": 2, "note": "Old Base Question #45 — Key answer: A study of morality and moral behaviour"}, {"num": 46, "q": "Aesthetics is:", "options": ["A study of nature, origin and limits of human cognition", "A philosophical study of principles, moral and human behaviour", "A study of beauty and art", "One of the directions of Buddhism", "Philosophy as a system"], "correct": 2, "note": "Old Base Question #46 — Key answer: A study of beauty and art"}, {"num": 47, "q": "The first historical type of outlook that is considered as is a system of ancient legends.", "options": ["Philosophy", "Science", "Ethics", "Mythology", "Theology"], "correct": 3, "note": "Old Base Question #47 — Key answer: Mythology"}, {"num": 48, "q": "Faith in the supernatural force(-s), which is based on a strong system of moral norms and the special organization of people, is…", "options": ["Religion", "Ontology", "Physics", "Epicureanism", "Substantialism"], "correct": 0, "note": "Old Base Question #48 — Key answer: Religion"}, {"num": 49, "q": "The Socratic ethical rationalism was formulated as", "options": ["Virtue is religion", "Virtue is arts", "Virtue is knowledge", "Virtue is war", "Virtue is interests"], "correct": 2, "note": "Old Base Question #49 — Key answer: Virtue is knowledge"}, {"num": 50, "q": "One of the outstanding French existentialist:", "options": ["David Hume", "Georg Hegel", "Albert Camus", "Francis Bacon", "Martin Heidegger"], "correct": 2, "note": "Old Base Question #50 — Key answer: Albert Camus"}, {"num": 51, "q": "Division to Subjective spirit, Objective spirit, Absolute spirit comes from philosophy of…?", "options": ["Fichte", "Hegel", "Kant", "Shelling", "Marx"], "correct": 1, "note": "Old Base Question #51 — Key answer: Hegel"}, {"num": 52, "q": "Ancient eastern philosophy developed mainly in…", "options": ["India and China", "India and Japan", "Persia and China", "Egypt and China", "India and Korea"], "correct": 0, "note": "Old Base Question #52 — Key answer: India and China"}, {"num": 53, "q": "“Act only on that maxim through which you can at the same time will that become a universal law” is...", "options": ["the Hegel’s Categorical imperative", "the Kant’s Categorical imperative", "the Kant’s Hypothetical imperative", "the Fichte’s Hypothetical imperative", "the Hegel’s Hypothetical imperative"], "correct": 1, "note": "Old Base Question #53 — Key answer: the Kant’s Categorical imperative"}, {"num": 54, "q": "The famous Descartes’s formula “Cogito, ergo sum” is translated from Latin as", "options": ["I think, therefore, I have truth", "I think, therefore, I have power", "I think, therefore, I have faith", "I think, therefore, I exist", "I think, therefore, I have values"], "correct": 3, "note": "Old Base Question #54 — Key answer: I think, therefore, I exist"}, {"num": 55, "q": "Universal law in Indian philosophy, which operates in the past, present and future, is called…", "options": ["Thinking", "Experience", "Analysis", "Induction", "Karma"], "correct": 4, "note": "Old Base Question #55 — Key answer: Karma"}, {"num": 56, "q": "The first Fr.Baconian idol of all human mind is", "options": ["Cave", "Marketplace", "Tribe", "Theatre", "Mind"], "correct": 2, "note": "Old Base Question #56 — Key answer: Tribe"}, {"num": 57, "q": "The second Fr.Baconian idol of personal mind is", "options": ["Cave", "Marketplace", "Tribe", "Theatre", "Mind"], "correct": 0, "note": "Old Base Question #57 — Key answer: Cave"}, {"num": 58, "q": "The third Fr.Baconian idol of mind referred to using terms and words is", "options": ["Cave", "Marketplace", "Tribe", "Theatre", "Mind"], "correct": 1, "note": "Old Base Question #58 — Key answer: Marketplace"}, {"num": 59, "q": "The fourth Fr. Baconian idol of mind referred to authorities is", "options": ["Cave", "Marketplace", "Tribe", "Theatre", "Mind"], "correct": 3, "note": "Old Base Question #59 — Key answer: Theatre"}, {"num": 60, "q": "The doctrine about that knowledge is based on experience is:", "options": ["Empiricism", "Rationalism", "Agnosticism", "Abstract general ideas", "Complexity"], "correct": 0, "note": "Old Base Question #60 — Key answer: Empiricism"}]}, {"id": 4, "title": "Block 4 (Questions 61–80)", "ru": "Этика Канта, античные школы, Возрождение и религия", "questions": [{"num": 61, "q": "E.Kant’s categorical imperative is about…", "options": ["There’s no place like home.", "The world is round.", "Moral problems.", "Everybody everywhere is pretty much the same.", "Physical problems."], "correct": 2, "note": "Old Base Question #61 — Key answer: Moral problems."}, {"num": 62, "q": "The translation of the word “philosophy”:", "options": ["Pantheism", "Love of wisdom.", "Cosmo centrism.", "Love Theo", "Love Human"], "correct": 1, "note": "Old Base Question #62 — Key answer: Love of wisdom."}, {"num": 63, "q": "The word “Sophist” is translated from Greek as:", "options": ["Wise man", "Warrior", "Judge", "Man", "Thinker"], "correct": 0, "note": "Old Base Question #63 — Key answer: Wise man"}, {"num": 64, "q": "He was called «the first teacher»:", "options": ["Socrates", "Aristotle", "Plato", "Diogenes", "Heraclitus"], "correct": 1, "note": "Old Base Question #64 — Key answer: Aristotle"}, {"num": 65, "q": "What beginning (Arche) did Heraclitus recognize?", "options": ["Logos (fire)", "Virtue", "Intelligence", "Honor", "Pleasure"], "correct": 0, "note": "Old Base Question #65 — Key answer: Logos (fire)"}, {"num": 66, "q": "What beginning did Pythagoras recognize?", "options": ["Numbers", "Dialectical argument", "Rational instruction", "Learning from our mistakes", "Breathing"], "correct": 0, "note": "Old Base Question #66 — Key answer: Numbers"}, {"num": 67, "q": "A teaching of Aristotle is called as…", "options": ["Academicism", "Peripatetism", "Buddhism", "Atheism", "Pantheism"], "correct": 1, "note": "Old Base Question #67 — Key answer: Peripatetism"}, {"num": 68, "q": "Under the Renaissance human was considered to be as", "options": ["Man is a political creature.", "Man is a thinking being.", "Man is a religious being.", "Human is a creator, artist, enriched microcosm.", "Man is a sinner."], "correct": 3, "note": "Old Base Question #68 — Key answer: Human is a creator, artist, enriched microcosm."}, {"num": 69, "q": "“I know that I know nothing” was proclaimed by…", "options": ["Thales", "Pythagoras", "Democritus", "Seneka", "Socrates"], "correct": 4, "note": "Old Base Question #69 — Key answer: Socrates"}, {"num": 70, "q": "A thinker who formulated 5 proofs of existence of God:", "options": ["Augustine", "Erasmus of Rotterdam.", "Thomas Aquinas.", "Machiavelli", "Abelyar"], "correct": 2, "note": "Old Base Question #70 — Key answer: Thomas Aquinas."}, {"num": 71, "q": "Myth of the Cave was developed by:", "options": ["Augustine", "Erasmus of Rotterdam", "Plato", "Machiavelli", "Abelyar"], "correct": 2, "note": "Old Base Question #71 — Key answer: Plato"}, {"num": 72, "q": "Theo centrism provides that in the center of the universe is…", "options": ["God", "Something mystical", "Poetics", "Human", "Science"], "correct": 0, "note": "Old Base Question #72 — Key answer: God"}, {"num": 73, "q": "Defining characteristic of the religious outlook is:", "options": ["Belief in art of superstitions", "Belief in contemptuous attitude to science, the denial of their validity", "Belief in wisdom", "Belief in the supernatural, otherworldly forces, having the opportunity to influence the course of world events", "Belief in denial of human freedom, the belief that all actions originally defined by God"], "correct": 3, "note": "Old Base Question #73 — Key answer: Belief in the supernatural, otherworldly forces, having the opportunity to influence the course of world events"}, {"num": 74, "q": "One of the main characteristics of the Renaissance is:", "options": ["Atheism", "Theology", "Sociocentrism", "Cosmocentrism", "Anthropocentrism"], "correct": 4, "note": "Old Base Question #74 — Key answer: Anthropocentrism"}, {"num": 75, "q": "Creationism is the idea that the world and mankind created by…", "options": ["God", "Something mystical", "Poetics", "Human", "Science"], "correct": 0, "note": "Old Base Question #75 — Key answer: God"}, {"num": 76, "q": "Searching human individuality is the specific feature of Philosophy of...", "options": ["Conventionalism", "Life", "Existentialism", "Rationalism", "Conformism"], "correct": 1, "note": "Old Base Question #76 — Key answer: Life"}, {"num": 77, "q": "The idea that destinies of the world and people are determined by God is…", "options": ["Freedom", "Desire", "Canon", "Providentialism", "Emotions"], "correct": 3, "note": "Old Base Question #77 — Key answer: Providentialism"}, {"num": 78, "q": "Who offered psychoanalytic theory in human nature?", "options": ["Leonardo da Vinci", "Nikolas of Cusa", "Loranzo Valla", "Tomaso Campanella", "Sigmund Freud"], "correct": 4, "note": "Old Base Question #78 — Key answer: Sigmund Freud"}, {"num": 79, "q": "“Thus Spoke Zarathustra” is a work of …", "options": ["R.Descartes", "Nietzsche", "Albert Camus", "Karl Marx", "Martin Heidegger"], "correct": 1, "note": "Old Base Question #79 — Key answer: Nietzsche"}, {"num": 80, "q": "Branch of philosophy that studies historical knowledge and interpretation of historical process:", "options": ["Philosophy of history", "Logics", "Ontology", "History of philosophy", "Epistemology"], "correct": 0, "note": "Old Base Question #80 — Key answer: Philosophy of history"}]}, {"id": 5, "title": "Block 5 (Questions 81–100)", "ru": "Исторический материализм, Камю, Сартр, Фрейд, Юнг и Ницше", "questions": [{"num": 81, "q": "The definition of social economic formation in materialism was first developed by...", "options": ["Engels", "Stalin", "Marx", "Rousseau", "Lenin"], "correct": 2, "note": "Old Base Question #81 — Key answer: Marx"}, {"num": 82, "q": "Who is the author of the books “Either/or”, “Fear and Trembling”?", "options": ["Rousseau", "Lenin", "Kierkegaard", "Marx", "Sartre"], "correct": 2, "note": "Old Base Question #82 — Key answer: Kierkegaard"}, {"num": 83, "q": "Who indicated the difference between conscious and unconscious in human mind?", "options": ["Plato", "Freud", "Hume", "Marx", "Sartre"], "correct": 1, "note": "Old Base Question #83 — Key answer: Freud"}, {"num": 84, "q": "Aesthetical values are:", "options": ["Love, friendship", "Beauty, art, harmony, style", "Civil rights", "Freedom of word and personality", "Social justice"], "correct": 1, "note": "Old Base Question #84 — Key answer: Beauty, art, harmony, style"}, {"num": 85, "q": "“God is dead” said...", "options": ["Nietzsche", "Heraclitus", "Plato", "E.Kant", "F.Hegel"], "correct": 0, "note": "Old Base Question #85 — Key answer: Nietzsche"}, {"num": 86, "q": "What are the main founders of philosophy of existentialism:", "options": ["Camus, Freud, Florensky", "Camus, Sartre, Kierkegaard", "Sartre, Spengler, Schelling B.Russel.", "I.Kant, Freud, Florensky", "Russel, Popper, Adler"], "correct": 1, "note": "Old Base Question #86 — Key answer: Camus, Sartre, Kierkegaard"}, {"num": 87, "q": "«The man of absurd» according to Albert Camus is one who understands:", "options": ["Essence of life", "Meaning of life", "Meaningless of existence", "Philosophy", "Others"], "correct": 2, "note": "Old Base Question #87 — Key answer: Meaningless of existence"}, {"num": 88, "q": "«The man of rebellion» according to Albert Camus is one who states:", "options": ["I think, therefore I exist", "I rebel, therefore I exist", "I doubt, therefore I exist", "I agree, therefore I exist", "I argue, therefore I exist"], "correct": 1, "note": "Old Base Question #88 — Key answer: I rebel, therefore I exist"}, {"num": 89, "q": "«Borderline situations» according to Sartre is the situation when a man becomes aware of:", "options": ["Purpose of his life", "Problems", "Conflicts", "The meaning of his life", "His coming death"], "correct": 4, "note": "Old Base Question #89 — Key answer: His coming death"}, {"num": 90, "q": "According to Sartre: man is:", "options": ["A project of himself", "A social animal", "Microcosmos", "Symbolic animal", "God’s project"], "correct": 0, "note": "Old Base Question #90 — Key answer: A project of himself"}, {"num": 91, "q": "According to Sigmund Freud «Neurotic» is:", "options": ["A crazy man", "A healthy person with neurotic symptoms", "A schizophrenic person", "An anxious man", "A sick person"], "correct": 1, "note": "Old Base Question #91 — Key answer: A healthy person with neurotic symptoms"}, {"num": 92, "q": "According to Sigmund Freud «The Unconscious» is:", "options": ["Ego", "Super Ego", "Id", "Other Ego", "Animus"], "correct": 2, "note": "Old Base Question #92 — Key answer: Id"}, {"num": 93, "q": "According to Carl Gustav Jung «Archetypes» are:", "options": ["Symbols of Individual Unconscious", "Dreams", "Symbols of Collective Unconscious", "Myths", "Spirits"], "correct": 2, "note": "Old Base Question #93 — Key answer: Symbols of Collective Unconscious"}, {"num": 94, "q": "According to Carl Gustav Jung human behaviour is determined by:", "options": ["Individual unconsciousness", "Environment", "Education", "Parents", "Collective unconsciousness"], "correct": 4, "note": "Old Base Question #94 — Key answer: Collective unconsciousness"}, {"num": 95, "q": "According to Sigmund Freud human behaviour is determined by three authorities:", "options": ["Mind, will, desire", "Ego, Id, Super Ego", "Body, mind, soul", "Father, mother, teacher", "Nanny, teacher, boss"], "correct": 1, "note": "Old Base Question #95 — Key answer: Ego, Id, Super Ego"}, {"num": 96, "q": "According to S. Kierkegaard the main problem of philosophy is:", "options": ["Human essence", "Human existence", "Human origin", "Human mind", "Human body"], "correct": 1, "note": "Old Base Question #96 — Key answer: Human existence"}, {"num": 97, "q": "S. Kierkegaard wanted to understand why:", "options": ["Man  is an animal", "Man is social", "Man was thrown into the world", "Man is evil", "Man is kind"], "correct": 2, "note": "Old Base Question #97 — Key answer: Man was thrown into the world"}, {"num": 98, "q": "According to F. Nietzsche human manifests themselves in:", "options": ["Will to die", "Will to live", "Will to power", "Will to kill", "Will to know"], "correct": 2, "note": "Old Base Question #98 — Key answer: Will to power"}, {"num": 99, "q": "According to F. Nietzsche, Superman is a person who:", "options": ["Does not like people", "Does not suffer", "Does not like moral", "Does not die", "Does not believe in God"], "correct": 4, "note": "Old Base Question #99 — Key answer: Does not believe in God"}, {"num": 100, "q": "Which ones are the typical Kazakh mythological forms?", "options": ["Totemism and animism", "Tengrism and shamanism", "Magic and spiritualism", "Polytheism and paganism", "Pantheism and fetishism"], "correct": 0, "note": "Old Base Question #100 — Key answer: Totemism and animism"}]}, {"id": 6, "title": "Block 6 (Questions 101–120)", "ru": "Марксизм, сознание, язык и основы онтологии", "questions": [{"num": 101, "q": "Philosophy of Marxism is called:", "options": ["Metaphysical materialism", "Dialectical materialism", "Historical materialism", "Objective idealism", "Subjective materialism"], "correct": 1, "note": "Old Base Question #101 — Key answer: Dialectical materialism"}, {"num": 102, "q": "Socio-political theory of Marxism is called:", "options": ["Metaphysical materialism", "Dialectical materialism", "Historical materialism", "Objective idealism", "Subjective materialism"], "correct": 2, "note": "Old Base Question #102 — Key answer: Historical materialism"}, {"num": 103, "q": "Philosophical method of Marxism is called:", "options": ["Metaphysics", "Dialectics", "Deduction", "Induction", "Analogy"], "correct": 1, "note": "Old Base Question #103 — Key answer: Dialectics"}, {"num": 104, "q": "The idea of Communism in Marxism represents:", "options": ["Class society", "Classless society", "Perfect society", "Free society", "Rich society"], "correct": 1, "note": "Old Base Question #104 — Key answer: Classless society"}, {"num": 105, "q": "Historical type of societies in Marxism is called:", "options": ["Basis and superstructure", "Social economic formation", "Class society", "Classless society", "Ideal society"], "correct": 1, "note": "Old Base Question #105 — Key answer: Social economic formation"}, {"num": 106, "q": "What is Consciousness?", "options": ["function of brain", "reflection of reality", "self-awareness", "ideality", "all of them"], "correct": 4, "note": "Old Base Question #106 — Key answer: all of them"}, {"num": 107, "q": "Elements of Consciousness according to A. G. Spirkin:", "options": ["sensual", "rational", "value", "motivation", "all of them"], "correct": 4, "note": "Old Base Question #107 — Key answer: all of them"}, {"num": 108, "q": "Which property of consciousness describes the immaterial essence of consciousness?", "options": ["ideality", "intentionality", "ideationality", "reflection", "self-awareness"], "correct": 0, "note": "Old Base Question #108 — Key answer: ideality"}, {"num": 109, "q": "who is Homo Sapiens?", "options": ["Man with thinking", "Man with feelings", "Man with hands", "Man with eyes", "Man with soul"], "correct": 0, "note": "Old Base Question #109 — Key answer: Man with thinking"}, {"num": 110, "q": "consciousness according to theory of Dualism:", "options": ["material substance", "ideationality", "immaterial substance", "reflection", "self-awareness"], "correct": 2, "note": "Old Base Question #110 — Key answer: immaterial substance"}, {"num": 111, "q": "consciousness according to theory of Darwinism", "options": ["property of man", "ideal property", "reflection of man", "self-awareness", "highest property of brain"], "correct": 4, "note": "Old Base Question #111 — Key answer: highest property of brain"}, {"num": 112, "q": "consciousness according to theory of Logical behaviorism", "options": ["thoughts", "speech", "acts", "instincts", "awareness"], "correct": 2, "note": "Old Base Question #112 — Key answer: acts"}, {"num": 113, "q": "Self-consciousness is the characteristic of consciousness which describes:", "options": ["intentionality", "ideationality", "reflection", "ideality", "self-awareness"], "correct": 4, "note": "Old Base Question #113 — Key answer: self-awareness"}, {"num": 114, "q": "Language is:", "options": ["outer side of consciousness", "inner side of consciousness", "all ideas", "reflective organ", "self-awareness"], "correct": 0, "note": "Old Base Question #114 — Key answer: outer side of consciousness"}, {"num": 115, "q": "What is Ontology?", "options": ["study of mind", "study of Being", "study of nature", "study of god", "study of man"], "correct": 1, "note": "Old Base Question #115 — Key answer: study of Being"}, {"num": 116, "q": "What the term «metaphysics» means?", "options": ["Something real", "what comes after physics", "something unreal", "unknowable", "knowable"], "correct": 1, "note": "Old Base Question #116 — Key answer: what comes after physics"}, {"num": 117, "q": "What is Being?", "options": ["real", "category for existence", "spiritual", "mental", "related to humans"], "correct": 1, "note": "Old Base Question #117 — Key answer: category for existence"}, {"num": 118, "q": "What is the problem of Being?", "options": ["What is world", "what is the essence of the world", "what is reality", "what is the god", "what is the mind"], "correct": 1, "note": "Old Base Question #118 — Key answer: what is the essence of the world"}, {"num": 119, "q": "What is Substance?", "options": ["matter", "independent entity", "spirit", "predicates of things", "essence of things"], "correct": 1, "note": "Old Base Question #119 — Key answer: independent entity"}, {"num": 120, "q": "Who said: «Being is, but there is not non-being»", "options": ["Socrates", "Parmenides", "Aristotle", "Plato", "Plotinus"], "correct": 1, "note": "Old Base Question #120 — Key answer: Parmenides"}]}, {"id": 7, "title": "Block 7 (Questions 121–140)", "ru": "Проблема бытия, материя, движение, пространство и время", "questions": [{"num": 121, "q": "Who said: «If something denotes the essence of a thing, then it makes sense that being for it does not lie in something else»", "options": ["Socrates", "Parmenides", "Aristotle", "Plato", "Plotinus"], "correct": 2, "note": "Old Base Question #121 — Key answer: Aristotle"}, {"num": 122, "q": "Who said: «Being is One»", "options": ["Socrates", "Parmenides", "Aristotle", "Plato", "Plotinus"], "correct": 1, "note": "Old Base Question #122 — Key answer: Parmenides"}, {"num": 123, "q": "Who said: «Being is God»", "options": ["Socrates", "Christianity", "Aristotle", "Plato", "Plotinus"], "correct": 4, "note": "Old Base Question #123 — Key answer: Plotinus"}, {"num": 124, "q": "Who said: «Being is Two»", "options": ["Socrates", "Descartes", "Aristotle", "Plato", "Plotinus"], "correct": 1, "note": "Old Base Question #124 — Key answer: Descartes"}, {"num": 125, "q": "Who said: «Being is plural»", "options": ["Socrates", "Leibniz", "Aristotle", "Plato", "Plotinus"], "correct": 1, "note": "Old Base Question #125 — Key answer: Leibniz"}, {"num": 126, "q": "Who said: «Being is Absolute Idea»", "options": ["Socrates", "Hegel", "Aristotle", "Plato", "Plotinus"], "correct": 1, "note": "Old Base Question #126 — Key answer: Hegel"}, {"num": 127, "q": "Who said: «Being is Man»", "options": ["Socrates", "Heidegger", "Aristotle", "Plato", "Plotinus"], "correct": 1, "note": "Old Base Question #127 — Key answer: Heidegger"}, {"num": 128, "q": "Forms of Being", "options": ["Natural", "All of them", "Spiritual", "Human", "Social"], "correct": 1, "note": "Old Base Question #128 — Key answer: All of them"}, {"num": 129, "q": "what is Matter?", "options": ["Ideal being", "material being", "spiritual being", "divine being", "social being"], "correct": 1, "note": "Old Base Question #129 — Key answer: material being"}, {"num": 130, "q": "Attributes of Matter:", "options": ["movement", "All of them", "time", "space", "reflection"], "correct": 1, "note": "Old Base Question #130 — Key answer: All of them"}, {"num": 131, "q": "Forms of Motion:", "options": ["physical", "all of them", "chemical", "biological", "social"], "correct": 1, "note": "Old Base Question #131 — Key answer: all of them"}, {"num": 132, "q": "What is Development?", "options": ["Motion from down to up", "motion from simple to complex", "motion  from low to high", "motion from left to right", "motion from up to down"], "correct": 1, "note": "Old Base Question #132 — Key answer: motion from simple to complex"}, {"num": 133, "q": "Two concepts of Development:", "options": ["Regress and progress", "methaphysical and dialectical", "cyclic and linear", "eternal return", "stagnation and change"], "correct": 2, "note": "Old Base Question #133 — Key answer: cyclic and linear"}, {"num": 134, "q": "types of space:", "options": ["wide", "Three-dimensional", "narrow", "virtual", "cosmos"], "correct": 1, "note": "Old Base Question #134 — Key answer: Three-dimensional"}, {"num": 135, "q": "types of time:", "options": ["physical", "all of them", "psychological", "biological", "social"], "correct": 1, "note": "Old Base Question #135 — Key answer: all of them"}, {"num": 136, "q": "Philosophical category which describes visible and invisible sides of things:", "options": ["Content and form", "Essence and phenomenon", "Cause and effect", "Necessity and contingency", "Possibility and reality"], "correct": 1, "note": "Old Base Question #136 — Key answer: Essence and phenomenon"}, {"num": 137, "q": "Philosophical category which describes inner and outer side of things:", "options": ["Content and form", "Essence and phenomenon", "Cause and effect", "Necessity and contingency", "Possibility and reality"], "correct": 0, "note": "Old Base Question #137 — Key answer: Content and form"}, {"num": 138, "q": "Philosophical category which describes determinism:", "options": ["Content and form", "Essence and phenomenon", "Cause and effect", "Necessity and contingency", "Possibility and reality"], "correct": 2, "note": "Old Base Question #138 — Key answer: Cause and effect"}, {"num": 139, "q": "What is cognition?", "options": ["Thinking abt smth", "mastering knowledge", "working on book", "imagining of smth", "awareness of smth"], "correct": 4, "note": "Old Base Question #139 — Key answer: awareness of smth"}, {"num": 140, "q": "What is knowledge?", "options": ["books", "information", "traditions", "customs", "opinion"], "correct": 1, "note": "Old Base Question #140 — Key answer: information"}]}, {"id": 8, "title": "Block 8 (Questions 141–160)", "ru": "Гносеология, истина, заблуждение и аксиология", "questions": [{"num": 141, "q": "What is common between Knowledge and Cognition?", "options": ["They are the same", "knowledge is the result of cognitive process", "they are different", "both are process", "cognition needs prior knowledge"], "correct": 1, "note": "Old Base Question #141 — Key answer: knowledge is the result of cognitive process"}, {"num": 142, "q": "What is Epistemology?", "options": ["Theory of knowledge", "theory scientific knowledge", "theory of technology", "theory of methods", "theory of philosophical knowledge"], "correct": 0, "note": "Old Base Question #142 — Key answer: Theory of knowledge"}, {"num": 143, "q": "What is Gnoseology?", "options": ["Theory of knowledge", "theory scientific knowledge", "theory of technology", "theory of methods", "theory of philosophical knowledge"], "correct": 0, "note": "Old Base Question #143 — Key answer: Theory of knowledge"}, {"num": 144, "q": "What is Gnosticism?", "options": ["Cognitive pessimism", "cognitive optimism", "cognitive disbelief", "cognitive doubts", "cognitive negation"], "correct": 1, "note": "Old Base Question #144 — Key answer: cognitive optimism"}, {"num": 145, "q": "What is Agnosticism?", "options": ["Cognitive pessimism", "cognitive optimism", "cognitive disbelief", "cognitive doubts", "cognitive negation"], "correct": 0, "note": "Old Base Question #145 — Key answer: Cognitive pessimism"}, {"num": 146, "q": "What is Skepticism?", "options": ["Cognitive pessimism", "cognitive optimism", "cognitive disbelief", "cognitive doubts", "cognitive negation"], "correct": 3, "note": "Old Base Question #146 — Key answer: cognitive doubts"}, {"num": 147, "q": "Which ideas are TRUE according to Descartes «Theory of Ideas»?", "options": ["Mind ideas", "innate ideas", "sensory ideas", "authorities’ ideas", "common sense"], "correct": 1, "note": "Old Base Question #147 — Key answer: innate ideas"}, {"num": 148, "q": "Who believed that TRUTH can be proved in the process of socio-historical practice?", "options": ["Hegel", "Marx", "Kant", "Bacon", "Lock"], "correct": 1, "note": "Old Base Question #148 — Key answer: Marx"}, {"num": 149, "q": "Who believed that we can cognize only Phenomena?", "options": ["Hegel", "Marx", "Kant", "Bacon", "Lock"], "correct": 2, "note": "Old Base Question #149 — Key answer: Kant"}, {"num": 150, "q": "Type of Cognition based on Conceptual understanding the reality:", "options": ["ordinary cogniton", "scientific cognition", "practical cognition", "artistic cognition", "moral cognition"], "correct": 1, "note": "Old Base Question #150 — Key answer: scientific cognition"}, {"num": 151, "q": "Levels of Cognition:", "options": ["Ordinary and theoretical", "sensual and rational", "basic and complex", "lower and higher", "everyday and scentisfic"], "correct": 1, "note": "Old Base Question #151 — Key answer: sensual and rational"}, {"num": 152, "q": "What is Judgment?", "options": ["Statement reflecting the things and their properties", "logical image that reproduces the essential properties of objects", "deduction from several interrelated judgments of a new judgment", "comprehend the truth by seeing it clear", "integral image of an object in the unity reflected through sensations."], "correct": 0, "note": "Old Base Question #152 — Key answer: Statement reflecting the things and their properties"}, {"num": 153, "q": "What is Concept?", "options": ["Statement reflecting the things and their properties", "logical image that reproduces the essential properties of objects", "deduction from several interrelated judgments of a new judgment", "comprehend the truth by seeing it clear", "integral image of an object in the unity reflected through sensations."], "correct": 1, "note": "Old Base Question #153 — Key answer: logical image that reproduces the essential properties of objects"}, {"num": 154, "q": "What is Inference?", "options": ["Statement reflecting the things and their properties", "logical image that reproduces the essential properties of objects", "deduction from several interrelated judgments of a new judgment", "comprehend the truth by seeing it clear", "integral image of an object in the unity reflected through sensations."], "correct": 2, "note": "Old Base Question #154 — Key answer: deduction from several interrelated judgments of a new judgment"}, {"num": 155, "q": "What is Intuition?", "options": ["Statement reflecting the things and their properties", "logical image that reproduces the essential properties of objects", "deduction from several interrelated judgments of a new judgment", "comprehend the truth by seeing it clear", "integral image of an object in the unity reflected through sensations."], "correct": 3, "note": "Old Base Question #155 — Key answer: comprehend the truth by seeing it clear"}, {"num": 156, "q": "What is Truth in Classical sense?", "options": ["Truth is the correspondence of knowledge to reality;", "this is what is confirmed by experience;", "is a kind of agreement – a convention;", "usefulness of the knowledge gained;", "effectiveness of its use in practice."], "correct": 0, "note": "Old Base Question #156 — Key answer: Truth is the correspondence of knowledge to reality;"}, {"num": 157, "q": "What is correct about Fallacy?", "options": ["Deliberate distortion of truth", "is the essential part of the cognitive process", "Lie", "Is the fail of cognitive process", "Ideological essence of cognition"], "correct": 1, "note": "Old Base Question #157 — Key answer: is the essential part of the cognitive process"}, {"num": 158, "q": "Axiology studies:", "options": ["notions", "values", "norms", "taboos", "laws"], "correct": 1, "note": "Old Base Question #158 — Key answer: values"}, {"num": 159, "q": "Absolute values:", "options": ["yin - yang", "truth, beauty, good", "justice, injustice", "God", "Human health"], "correct": 1, "note": "Old Base Question #159 — Key answer: truth, beauty, good"}, {"num": 160, "q": "Classification of values by carrier:", "options": ["material, spiritual", "individual, supra individual", "economical, political", "social, family", "absolute, specific"], "correct": 1, "note": "Old Base Question #160 — Key answer: individual, supra individual"}]}, {"id": 9, "title": "Block 9 (Questions 161–180)", "ru": "Этика, стоицизм, гедонизм и философия искусства", "questions": [{"num": 161, "q": "Classification of values by existence:", "options": ["material, spiritual", "individual, supra individual", "economical, political", "social, family", "absolute, specific"], "correct": 0, "note": "Old Base Question #161 — Key answer: material, spiritual"}, {"num": 162, "q": "What is Ethics?", "options": ["theory of art", "theory of morality", "theory of society", "theory of religion", "theory of nature"], "correct": 1, "note": "Old Base Question #162 — Key answer: theory of morality"}, {"num": 163, "q": "What is Morality?", "options": ["social regulation form through beauty-ugly", "social regulation form through good-bad", "social regulation form through justice-injustice", "social regulation form through useful-useless", "social regulation form through faith-denial"], "correct": 1, "note": "Old Base Question #163 — Key answer: social regulation form through good-bad"}, {"num": 164, "q": "Why is Ethics practical science?", "options": ["It is studied to know what is good", "it is studied in order to become virtuous", "It is studied to learn what is evil", "It is studied to know more", "It is studied to get wisdom"], "correct": 1, "note": "Old Base Question #164 — Key answer: it is studied in order to become virtuous"}, {"num": 165, "q": "Difference between Morality and Mores?", "options": ["No difference", "difference between what is Due and what is Real", "norms and ideals", "good and bad", "week and strong"], "correct": 1, "note": "Old Base Question #165 — Key answer: difference between what is Due and what is Real"}, {"num": 166, "q": "Main Christian values:", "options": ["Pride and humility", "faith, hope, love", "cupidity and generosity", "lust and chastity", "true and lie"], "correct": 1, "note": "Old Base Question #166 — Key answer: faith, hope, love"}, {"num": 167, "q": "Which one is Stoic principle?", "options": ["live for pleasure and well-being", "focus on what you control", "live a complete and fulfilling life", "usefulness, practicability, benefit", "prudence, courage, justice"], "correct": 1, "note": "Old Base Question #167 — Key answer: focus on what you control"}, {"num": 168, "q": "Which one is Hedonistic principle?", "options": ["live for pleasure and well-being", "focus on what you control", "live a complete and fulfilling life", "usefulness, practicability, benefit", "prudence, courage, justice"], "correct": 0, "note": "Old Base Question #168 — Key answer: live for pleasure and well-being"}, {"num": 169, "q": "Which one is Pragmatic principle?", "options": ["live for pleasure and well-being", "focus on what you control", "live a complete and fulfilling life", "usefulness, practicability, benefit", "prudence, courage, justice"], "correct": 3, "note": "Old Base Question #169 — Key answer: usefulness, practicability, benefit"}, {"num": 170, "q": "What is Epicureanism principle?", "options": ["live for pleasure and well-being", "focus on what you control", "live a complete and fulfilling life", "usefulness, practicability, benefit", "prudence, courage, justice"], "correct": 0, "note": "Old Base Question #170 — Key answer: live for pleasure and well-being"}, {"num": 171, "q": "What is Eudemonism principle?", "options": ["live for pleasure and well-being", "focus on what you control", "live a complete and fulfilling life", "usefulness, practicability, benefit", "prudence, courage, justice"], "correct": 2, "note": "Old Base Question #171 — Key answer: live a complete and fulfilling life"}, {"num": 172, "q": "Essence of Art in classical sense:", "options": ["Art is representation of reality", "Art is beauty, truth, good", "Art is expression of spiritual world of artist", "Art is only fine art", "Art is skill and mastery"], "correct": 0, "note": "Old Base Question #172 — Key answer: Art is representation of reality"}, {"num": 173, "q": "Essence of Art in Renaissance sense", "options": ["Art is representation of reality", "Art is beauty, truth, good", "Art is expression of spiritual world of artist", "Art is only fine art", "Art is skill and mastery"], "correct": 1, "note": "Old Base Question #173 — Key answer: Art is beauty, truth, good"}, {"num": 174, "q": "Essence of Art in 17-18 centuries:", "options": ["Art is representation of reality", "Art is beauty, truth, good", "Art is expression of spiritual world of artist", "Art is only fine art", "Art is skill and mastery"], "correct": 4, "note": "Old Base Question #174 — Key answer: Art is skill and mastery"}, {"num": 175, "q": "Essence of Art in contemporary sense:", "options": ["Art is representation of reality", "Art is beauty, truth, good", "Art is expression of spiritual world of artist", "Art is only fine art", "Art is skill and mastery"], "correct": 2, "note": "Old Base Question #175 — Key answer: Art is expression of spiritual world of artist"}, {"num": 176, "q": "Essence of Art in traditional sense:", "options": ["Art is representation of reality", "Art is beauty, truth, good", "Art is expression of spiritual world of artist", "Art is only fine art", "Art is skill and mastery"], "correct": 0, "note": "Old Base Question #176 — Key answer: Art is representation of reality"}, {"num": 177, "q": "Aesthetic categories of Nietzsche:", "options": ["sublimation", "Apollonian and Dionysian", "absurd", "mimesis", "catharsis"], "correct": 1, "note": "Old Base Question #177 — Key answer: Apollonian and Dionysian"}, {"num": 178, "q": "Aesthetic categories of Freud:", "options": ["sublimation", "Apollonian and Dionysian", "absurd", "mimesis", "catharsis"], "correct": 0, "note": "Old Base Question #178 — Key answer: sublimation"}, {"num": 179, "q": "Aesthetic categories of Existentialism:", "options": ["sublimation", "Apollonian and Dionysian", "absurd", "mimesis", "catharsis"], "correct": 2, "note": "Old Base Question #179 — Key answer: absurd"}, {"num": 180, "q": "Aesthetic categories of Plato", "options": ["sublimation", "Apollonian and Dionysian", "absurd", "mimesis", "catharsis"], "correct": 3, "note": "Old Base Question #180 — Key answer: mimesis"}]}, {"id": 10, "title": "Block 10 (Questions 181–200)", "ru": "Эстетика, философия свободы, общество и культура", "questions": [{"num": 181, "q": "Aesthetic categories of Aristotle", "options": ["sublimation", "Apollonian and Dionysian", "absurd", "mimesis", "catharsis"], "correct": 4, "note": "Old Base Question #181 — Key answer: catharsis"}, {"num": 182, "q": "Whose statement is this? – People are born free or slaves.", "options": ["Erasmus", "Aristotle", "Spinoza", "Rousseau", "Fromm"], "correct": 1, "note": "Old Base Question #182 — Key answer: Aristotle"}, {"num": 183, "q": "Whose statement is this? – Freedom is human illusion.", "options": ["Erasmus", "Aristotle", "Spinoza", "Rousseau", "Fromm"], "correct": 0, "note": "Old Base Question #183 — Key answer: Erasmus"}, {"num": 184, "q": "Whose statement is this? – Freedom is realized necessity.", "options": ["Erasmus", "Aristotle", "Spinoza", "Rousseau", "Fromm"], "correct": 2, "note": "Old Base Question #184 — Key answer: Spinoza"}, {"num": 185, "q": "Whose statement is this? – Freedom is democracy and equality.", "options": ["Erasmus", "Aristotle", "Spinoza", "Rousseau", "Fromm"], "correct": 3, "note": "Old Base Question #185 — Key answer: Rousseau"}, {"num": 186, "q": "Whose statement is this? – There is freedom from and freedom for.", "options": ["Erasmus", "Aristotle", "Spinoza", "Rousseau", "Fromm"], "correct": 4, "note": "Old Base Question #186 — Key answer: Fromm"}, {"num": 187, "q": "Which one describes inevitable course of things which are unavoidable:", "options": ["liberalism", "fatalism", "determinism", "voluntarism", "providentialism"], "correct": 1, "note": "Old Base Question #187 — Key answer: fatalism"}, {"num": 188, "q": "Which one describes individual, civil rights, free enterprise", "options": ["liberalism", "fatalism", "determinism", "voluntarism", "providentialism"], "correct": 0, "note": "Old Base Question #188 — Key answer: liberalism"}, {"num": 189, "q": "Which one describes that everything happens due to the objective laws", "options": ["liberalism", "fatalism", "determinism", "voluntarism", "providentialism"], "correct": 2, "note": "Old Base Question #189 — Key answer: determinism"}, {"num": 190, "q": "Which one describes that everything happens due to somebody’s will", "options": ["liberalism", "fatalism", "determinism", "voluntarism", "providentialism"], "correct": 3, "note": "Old Base Question #190 — Key answer: voluntarism"}, {"num": 191, "q": "Which one describes the everything happens due to God’s will", "options": ["liberalism", "fatalism", "determinism", "voluntarism", "providentialism"], "correct": 4, "note": "Old Base Question #191 — Key answer: providentialism"}, {"num": 192, "q": "Tick the criteria of society:", "options": ["territory", "all of them", "self-regulation", "self-control", "integrity"], "correct": 1, "note": "Old Base Question #192 — Key answer: all of them"}, {"num": 193, "q": "What is society?", "options": ["Aggregate of individuals", "Social system", "community", "social relations", "social groups"], "correct": 3, "note": "Old Base Question #193 — Key answer: social relations"}, {"num": 194, "q": "Which definition of society is of Social Darwinism?", "options": ["Society is social relations", "society is organism", "Society is geographic adaptation", "Society is ideal place", "Society is summation of individuals"], "correct": 1, "note": "Old Base Question #194 — Key answer: society is organism"}, {"num": 195, "q": "Which definition of society is of Marxism?", "options": ["Society is social relations", "society is organism", "Society is geographic adaptation", "Society is ideal place", "Society is summation of individuals"], "correct": 0, "note": "Old Base Question #195 — Key answer: Society is social relations"}, {"num": 196, "q": "Which definition of society is of Naturalism?", "options": ["Society is social relations", "society is organism", "Society is geographic adaptation", "Society is ideal place", "Society is summation of individuals"], "correct": 2, "note": "Old Base Question #196 — Key answer: Society is geographic adaptation"}, {"num": 197, "q": "Which definition of society is of Utopian?", "options": ["Society is social relations", "society is organism", "Society is geographic adaptation", "Society is ideal place", "Society is summation of individuals"], "correct": 3, "note": "Old Base Question #197 — Key answer: Society is ideal place"}, {"num": 198, "q": "Which definition of society is of Atomism?", "options": ["Society is social relations", "society is organism", "Society is geographic adaptation", "Society is ideal place", "Society is summation of individuals"], "correct": 4, "note": "Old Base Question #198 — Key answer: Society is summation of individuals"}, {"num": 199, "q": "Which one is concise definition of Culture?", "options": ["Scope of arts", "is material and spiritual environment created by man", "life style", "fine manners", "customs and traditions"], "correct": 1, "note": "Old Base Question #199 — Key answer: is material and spiritual environment created by man"}, {"num": 200, "q": "What are the main characteristics of a Mass Man according to Ortega y Gasset?", "options": ["responsibility", "consumerism", "education", "high standards", "hard work"], "correct": 1, "note": "Old Base Question #200 — Key answer: consumerism"}]}];
+
+const STORAGE_2026 = "phil_2026_prep_v1";
+const STORAGE_OLD = "phil_old_prep_v1";
+
+let activeTab = "2026";
+let hideKeyAnswers = false;
+
+let states = {
+  "2026": { mastered: {}, mistakes: {}, theme: "light" },
+  "old": { mastered: {}, mistakes: {}, theme: "light" }
+};
+
+try {
+  const s2026 = JSON.parse(localStorage.getItem(STORAGE_2026));
+  if (s2026) states["2026"] = { ...states["2026"], ...s2026 };
+} catch (e) {}
+
+try {
+  const sOld = JSON.parse(localStorage.getItem(STORAGE_OLD));
+  if (sOld) states["old"] = { ...states["old"], ...sOld };
+} catch (e) {}
+
+function currentState() {
+  return activeTab === "2026" ? states["2026"] : states["old"];
+}
+
+function saveCurrentState() {
+  try {
+    const key = activeTab === "2026" ? STORAGE_2026 : STORAGE_OLD;
+    localStorage.setItem(key, JSON.stringify(currentState()));
+  } catch (e) {}
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", states["2026"].theme || "light");
+}
+applyTheme();
+
+document.getElementById("themeBtn").onclick = () => {
+  const next = states["2026"].theme === "dark" ? "light" : "dark";
+  states["2026"].theme = next;
+  states["old"].theme = next;
+  applyTheme();
+  try {
+    localStorage.setItem(STORAGE_2026, JSON.stringify(states["2026"]));
+    localStorage.setItem(STORAGE_OLD, JSON.stringify(states["old"]));
+  } catch (e) {}
+};
+
+let currentQuestions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let lastMode = null;
+let lastTopicId = null;
+
+function qKey(topicId, qIdx) {
+  return `${topicId}_${qIdx}`;
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".db-tab").forEach(btn => btn.classList.remove("active"));
+  document.getElementById(`tab-${tab}`).classList.add("active");
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("homeBtn").classList.add("hidden");
+
+  if (tab === "keys") {
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("keysScreen").classList.remove("hidden");
+    renderKeys();
+  } else {
+    document.getElementById("keysScreen").classList.add("hidden");
+    document.getElementById("homeScreen").classList.remove("hidden");
+    renderHome();
+  }
+}
+
+function renderHome() {
+  const is2026 = activeTab === "2026";
+  const dataset = is2026 ? DATA_2026 : DATA_OLD;
+  const st = currentState();
+  const totalQs = is2026 ? 210 : 200;
+  const perTopic = is2026 ? 15 : 20;
+
+  document.getElementById("oldBaseBanner").classList.toggle("hidden", is2026);
+  document.getElementById("statTotal").textContent = totalQs;
+  document.getElementById("allModeTitle").textContent = `📚 Все ${totalQs} вопросов`;
+  document.getElementById("exam30Desc").textContent = is2026
+    ? "Имитация реального теста из всех 14 тем"
+    : "30 случайных вопросов из старой базы (200 вопр.)";
+  document.getElementById("topicsHeaderTitle").textContent = is2026
+    ? "Выберите тему (по 15 вопросов):"
+    : "Выберите блок вопросов (по 20 вопросов):";
+
+  const masteredCount = Object.keys(st.mastered).length;
+  const mistakeCount = Object.keys(st.mistakes).length;
+  document.getElementById("statMastered").textContent = masteredCount;
+  document.getElementById("statMistakes").textContent = mistakeCount;
+  document.getElementById("mistakeCountBtn").textContent = mistakeCount;
+
+  const list = document.getElementById("topicList");
+  list.innerHTML = "";
+  dataset.forEach(t => {
+    let done = 0;
+    t.questions.forEach((_, idx) => {
+      if (st.mastered[qKey(t.id, idx)]) done++;
+    });
+    const btn = document.createElement("button");
+    btn.className = "topic-item";
+    btn.innerHTML = `
+      <div>
+        <span class="topic-name">${t.title}</span>
+        <span class="topic-sub">${t.ru}</span>
+      </div>
+      <span class="topic-badge">${done}/${perTopic}</span>
+    `;
+    btn.onclick = () => startQuiz("topic", t.id);
+    list.appendChild(btn);
+  });
+}
+
+function renderKeys() {
+  const query = (document.getElementById("keySearchInput").value || "").trim().toLowerCase();
+  const container = document.getElementById("keysListContainer");
+  container.innerHTML = "";
+
+  let shown = 0;
+  DATA_OLD.forEach(block => {
+    block.questions.forEach(item => {
+      const hay = `${item.num} ${item.q} ${item.options.join(" ")}`.toLowerCase();
+      if (query && !hay.includes(query)) return;
+      shown++;
+
+      const card = document.createElement("div");
+      card.className = "key-card";
+      const optsHtml = item.options.map((opt, idx) => {
+        const isCorrect = idx === item.correct;
+        const cls = (isCorrect && !hideKeyAnswers) ? "key-opt is-red" : "key-opt";
+        const mark = (isCorrect && !hideKeyAnswers) ? "✓ " : "• ";
+        return `<div class="${cls}">${mark}${opt}</div>`;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="key-q">${item.num}. ${item.q}</div>
+        <div>${optsHtml}</div>
+      `;
+      container.appendChild(card);
+    });
+  });
+
+  document.getElementById("keyCountLabel").textContent = `Показано: ${shown} из 200 вопросов`;
+}
+
+function toggleKeyVisibility() {
+  hideKeyAnswers = !hideKeyAnswers;
+  document.getElementById("toggleHideAnswersBtn").textContent = hideKeyAnswers ? "👁 Показать ответы" : "🙈 Скрыть ответы";
+  renderKeys();
+}
+
+function startQuiz(mode, topicId = null) {
+  if (activeTab === "keys") activeTab = "old";
+  lastMode = mode;
+  lastTopicId = topicId;
+
+  const dataset = activeTab === "2026" ? DATA_2026 : DATA_OLD;
+  const st = currentState();
+  const doShuffleOpts = document.getElementById("shuffleOpts").checked;
+  const doShuffleQs = document.getElementById("shuffleQs").checked;
+
+  let pool = [];
+  dataset.forEach(t => {
+    t.questions.forEach((q, idx) => {
+      const key = qKey(t.id, idx);
+      if (mode === "topic" && t.id !== topicId) return;
+      if (mode === "mistakes" && !st.mistakes[key]) return;
+      pool.push({
+        key,
+        topicTitle: t.title,
+        q: q.num ? `#${q.num}. ${q.q}` : q.q,
+        options: q.options,
+        correct: q.correct,
+        note: q.note
+      });
+    });
+  });
+
+  if (pool.length === 0) {
+    alert(mode === "mistakes"
+      ? "Список ошибок пока пуст! Пройдите любую тему, и ошибочные вопросы появятся здесь."
+      : "Вопросы не найдены.");
+    return;
+  }
+
+  if (mode === "exam30") {
+    pool = shuffleArray(pool).slice(0, 30);
+  } else if (doShuffleQs) {
+    pool = shuffleArray(pool);
+  }
+
+  currentQuestions = pool.map(item => {
+    const indexedOpts = item.options.map((text, i) => ({
+      text,
+      isCorrect: i === item.correct
+    }));
+    const finalOpts = doShuffleOpts ? shuffleArray(indexedOpts) : indexedOpts;
+    return {
+      ...item,
+      shuffledOptions: finalOpts
+    };
+  });
+
+  currentIndex = 0;
+  userAnswers = new Array(currentQuestions.length).fill(null);
+
+  document.getElementById("homeScreen").classList.add("hidden");
+  document.getElementById("keysScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("homeBtn").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+  const instant = document.getElementById("instantCheck").checked;
+  const chosen = userAnswers[currentIndex];
+
+  document.getElementById("quizTopicLabel").textContent = item.topicTitle;
+  document.getElementById("qNumber").textContent = `Вопрос ${currentIndex + 1} из ${total}`;
+  document.getElementById("qText").textContent = item.q;
+  document.getElementById("progressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+  const correctSoFar = userAnswers.reduce((acc, ans, idx) => {
+    if (ans === null) return acc;
+    return acc + (currentQuestions[idx].shuffledOptions[ans].isCorrect ? 1 : 0);
+  }, 0);
+  document.getElementById("quizScoreLabel").textContent = instant
+    ? `Верно: ${correctSoFar}`
+    : `Отвечено: ${userAnswers.filter(x => x !== null).length}/${total}`;
+
+  const box = document.getElementById("optionsBox");
+  box.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E"];
+
+  item.shuffledOptions.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    if (chosen !== null) {
+      if (instant) {
+        btn.disabled = true;
+        if (opt.isCorrect) btn.classList.add("correct");
+        else if (idx === chosen) btn.classList.add("wrong");
+      } else {
+        if (idx === chosen) btn.classList.add("selected");
+      }
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+    btn.onclick = () => selectOption(idx);
+    box.appendChild(btn);
+  });
+
+  const noteBox = document.getElementById("noteBox");
+  if (chosen !== null && instant) {
+    noteBox.style.display = "block";
+    noteBox.textContent = "📌 " + item.note;
+  } else {
+    noteBox.style.display = "none";
+  }
+
+  document.getElementById("prevBtn").disabled = currentIndex === 0;
+  document.getElementById("nextBtn").textContent = currentIndex === total - 1 ? "Завершить тест ✓" : "Далее →";
+}
+
+function selectOption(optIdx) {
+  const instant = document.getElementById("instantCheck").checked;
+  if (instant && userAnswers[currentIndex] !== null) return;
+
+  userAnswers[currentIndex] = optIdx;
+  const item = currentQuestions[currentIndex];
+  const isRight = item.shuffledOptions[optIdx].isCorrect;
+  const st = currentState();
+
+  if (isRight) {
+    st.mastered[item.key] = true;
+    delete st.mistakes[item.key];
+  } else {
+    st.mistakes[item.key] = true;
+  }
+  saveCurrentState();
+  renderQuestion();
+}
+
+function revealHint() {
+  const item = currentQuestions[currentIndex];
+  const noteBox = document.getElementById("noteBox");
+  noteBox.style.display = "block";
+  noteBox.textContent = "💡 Подсказка: " + item.note;
+}
+
+function nextQuestion() {
+  if (currentIndex < currentQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function finishQuiz() {
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  let correctCount = 0;
+  const review = document.getElementById("reviewList");
+  review.innerHTML = "";
+
+  currentQuestions.forEach((item, idx) => {
+    const chosen = userAnswers[idx];
+    const isRight = chosen !== null && item.shuffledOptions[chosen].isCorrect;
+    if (isRight) correctCount++;
+
+    const rightOpt = item.shuffledOptions.find(o => o.isCorrect).text;
+    const chosenOpt = chosen !== null ? item.shuffledOptions[chosen].text : "Нет ответа";
+
+    const div = document.createElement("div");
+    div.className = `review-item ${isRight ? "ok" : "bad"}`;
+    div.innerHTML = `
+      <div style="font-size:0.78rem; color:var(--muted);">${item.topicTitle}</div>
+      <div style="font-weight:700; margin:3px 0 6px;">${idx + 1}. ${item.q}</div>
+      <div style="font-size:0.88rem;">Ваш ответ: <b>${chosenOpt}</b> ${isRight ? "✅" : "❌"}</div>
+      ${!isRight ? `<div style="font-size:0.88rem; color:var(--success); margin-top:2px;">Правильно: <b>${rightOpt}</b></div>` : ""}
+      <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">${item.note}</div>
+    `;
+    review.appendChild(div);
+  });
+
+  const total = currentQuestions.length;
+  const pct = Math.round((correctCount / total) * 100);
+  document.getElementById("finalScore").textContent = `${correctCount} / ${total}`;
+  document.getElementById("finalPercent").textContent = `${pct}%`;
+  document.getElementById("finalMsg").textContent =
+    pct >= 85 ? "Отличный результат! Вы полностью готовы к тесту." :
+    pct >= 65 ? "Хороший результат! Повторите вопросы из раздела ошибок." :
+    "Рекомендуется ещё раз пройти темы и раздел «Работа над ошибками».";
+}
+
+function restartLast() {
+  startQuiz(lastMode, lastTopicId);
+}
+
+function goHome() {
+  switchTab(activeTab === "keys" ? "old" : activeTab);
+}
+
+function resetProgress() {
+  if (confirm("Сбросить весь прогресс и список ошибок для текущей базы?")) {
+    const st = currentState();
+    st.mastered = {};
+    st.mistakes = {};
+    saveCurrentState();
+    renderHome();
+  }
+}
+
+document.getElementById("homeBtn").onclick = goHome;
+
+document.addEventListener("keydown", e => {
+  if (document.getElementById("quizScreen").classList.contains("hidden")) return;
+  const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "a": 0, "b": 1, "c": 2, "d": 3, "e": 4 };
+  const k = e.key.toLowerCase();
+  if (k in keyMap) selectOption(keyMap[k]);
+  else if (e.key === "Enter" || e.key === "ArrowRight") nextQuestion();
+  else if (e.key === "ArrowLeft") prevQuestion();
+});
+
+renderHome();
+</script>
+</body>
+</html>
